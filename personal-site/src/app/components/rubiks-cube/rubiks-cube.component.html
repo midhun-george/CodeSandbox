@@ -1,0 +1,29 @@
+<th-canvas>
+  <th-scene>
+    <!-- 1. Ambient & Directional Light so we can see colors -->
+    <th-ambientLight [intensity]="1.5"></th-ambientLight>
+    <th-directionalLight [position]="[5, 10, 7]" [intensity]="2.5"></th-directionalLight>
+
+    <!-- 2. Orbit Controls - CRITICAL FOR VISITOR INTERACTION -->
+    <!-- Allows user to rotate the camera around the cube with mouse/touch -->
+    <th-orbitControls></th-orbitControls>
+
+    <!-- 3. The Main Cube Group -->
+    <th-group (onBeforeRender)="onBeforeRender($event)">
+      
+      <!-- 4. Loop through positions to generate 27 cubies -->
+      <th-mesh *ngFor="let pos of cubiePositions" [position]="pos">
+        
+        <!-- Standard Cube Geometry -->
+        <th-boxGeometry [args]="[1, 1, 1]"></th-boxGeometry>
+        
+        <!-- Apply the 6-color materials -->
+        <th-meshStandardMaterial [args]="materials"></th-meshStandardMaterial>
+        
+      </th-mesh>
+    </th-group>
+
+    <!-- 4. Set Perspective Camera Position -->
+    <th-perspectiveCamera [args]="[75, 2, 0.1, 100]" [position]="[4, 4, 6]"></th-perspectiveCamera>
+  </th-scene>
+</th-canvas>

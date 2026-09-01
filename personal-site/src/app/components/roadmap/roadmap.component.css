@@ -1,0 +1,229 @@
+.roadmap-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.roadmap-header {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: var(--text-color);
+}
+
+/* Filter Group */
+.filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-group button {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dark-theme .filter-group button {
+  border-color: #333333;
+}
+
+.filter-group button.active {
+  background-color: #3f51b5; /* Matches your indigo primary blue */
+  color: #ffffff !important;
+  border-color: #3f51b5;
+  box-shadow: 0 4px 12px rgba(63, 81, 181, 0.3);
+}
+
+/* Timeline Layout */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin-top: 16px;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Node & Connecting Line */
+.timeline-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 55px;
+  position: relative;
+}
+
+.year-badge {
+  background-color: #3f51b5;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.dark-theme .year-badge {
+  background-color: #2d2d2d;
+  color: #38bdf8;
+  border: 1px solid #444;
+}
+
+.node-line {
+  position: absolute;
+  top: 32px;
+  bottom: -24px;
+  width: 2px;
+  background-color: rgba(0, 0, 0, 0.12);
+  z-index: 1;
+}
+
+.dark-theme .node-line {
+  background-color: #333333;
+}
+
+.timeline-item:last-child .node-line {
+  display: none;
+}
+
+/* Card - Matches your .feature-card & .post-card structure */
+.timeline-card {
+  flex: 1;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dark-theme .timeline-card {
+  background-color: #1e1e1e !important;
+  border: 1px solid #333333 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.timeline-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.category-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.category-tag.work { background-color: #3f51b5; color: #fff; }
+.category-tag.project { background-color: #da291c; color: #fff; } /* United Red */
+.category-tag.education { background-color: #00897b; color: #fff; }
+
+.role-title {
+  margin: 0 0 2px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.context {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.dark-theme .context {
+  color: #aaa !important;
+}
+
+.chevron {
+  color: #888;
+  font-size: 0.75rem;
+}
+
+.description {
+  margin: 10px 0 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+/* Expanded Section */
+.expanded-content {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.dark-theme .expanded-content {
+  border-top-color: #333333;
+}
+
+.details-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.dark-theme .details-list {
+  color: #bbb;
+}
+
+.details-list li {
+  margin-bottom: 6px;
+}
+
+.skills-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.skill-pill {
+  background-color: rgba(63, 81, 181, 0.1);
+  color: #3f51b5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.dark-theme .skill-pill {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #38bdf8;
+}

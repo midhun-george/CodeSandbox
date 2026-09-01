@@ -1,0 +1,85 @@
+<header class="blog-header">
+  <h1 [style.color]="'var(--primary-indigo)'">Journal</h1>
+  
+  <button class="add-post-btn" *ngIf="isLoggedIn" (click)="toggleEditor()">
+    <mat-icon>{{ showEditor ? 'close' : 'add' }}</mat-icon>
+    <span>{{ showEditor ? 'Close Editor' : 'New Entry' }}</span>
+  </button>
+</header>
+
+<div *ngIf="showEditor" class="admin-editor-card">
+    <div class="thumbnail-upload">
+  <label class="pink-label">Post Thumbnail</label>
+  <input type="file" (change)="uploadThumbnail($event)" accept="image/*" class="file-input">
+  
+  <div *ngIf="tempThumbnailUrl" class="thumbnail-preview">
+    <img [src]="tempThumbnailUrl" alt="Preview">
+    <mat-icon (click)="tempThumbnailUrl = ''" class="remove-icon">cancel</mat-icon>
+  </div>
+</div>
+  <input [(ngModel)]="postTitle" placeholder="Post Title" class="title-input">
+
+  <quill-editor 
+  [(ngModel)]="blogContent" 
+  [styles]="{height: '350px'}"
+  placeholder="Write your blog post here..."
+  (onContentChanged)="onEditorChange($event)">
+</quill-editor>
+
+<hr>
+
+<div class="form-container">
+  <label for="title">Blog Title</label>
+  <input type="text" id="title" class="modern-input" placeholder="Enter title...">
+
+  <div class="file-input-wrapper">
+    <input type="file" id="coverImage" (change)="handleImage($event)">
+    <label for="coverImage" class="custom-file-label">
+      📁 Choose Cover Image
+    </label>
+    <span class="file-name">{{ selectedFileName }}</span>
+  </div>
+
+  <div class="quill-container">
+    <quill-editor 
+      [(ngModel)]="blogContent" 
+      [styles]="{height: '400px'}">
+    </quill-editor>
+  </div>
+
+  <button class="save-btn" (click)="saveBlogPost()">Publish Post</button>
+</div>
+
+
+<h3>Live Preview:</h3>
+<div class="preview-container ql-snow">
+  <div class="ql-editor" [innerHTML]="blogContent"></div>
+</div>
+  <!-- <textarea [(ngModel)]="markdownText" placeholder="Write in Markdown..."></textarea>
+  
+  <div class="preview-area">
+    <p class="preview-label">Live Preview</p>
+    <markdown [data]="markdownText"></markdown>
+  </div> -->
+  
+  <button (click)="saveBlogPost()" class="pink-btn">Publish</button>
+</div>
+
+<div class="blog-container">
+
+  <div class="post-grid">
+    <article *ngFor="let post of posts" class="post-card">
+      <img [src]="post.thumbnail_url" class="post-thumb">
+      <div class="post-content">
+        <span class="post-date">{{ post.created_at | date }}</span>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.excerpt }}</p>
+        <a [routerLink]="['/blog', post.id]" class="read-more-link">
+        Read More 
+        <mat-icon>arrow_right_alt</mat-icon>
+      </a>
+      </div>
+    </article>
+  </div>
+</div>
+

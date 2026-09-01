@@ -1,0 +1,129 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 250px;
+  transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1); /* Smooth Material animation */
+  overflow-x: hidden; /* This hides the text when width gets small */
+}
+
+/* Collapsed state width */
+.sidenav.collapsed {
+  width: 70px;
+}
+
+/* Ensuring icons stay centered in the small bar */
+.sidenav mat-icon {
+  margin-right: 24px; /* Space when expanded */
+}
+
+.sidenav.collapsed mat-icon {
+  margin-right: 0; /* Center when collapsed */
+}
+
+.nav-label {
+  white-space: nowrap; /* Prevents text from wrapping during the animation */
+}
+
+.content-wrapper {
+  padding: 20px;
+}
+
+/* Ensure the hero container wraps on mobile */
+.hero-section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Make the features grid 1 column on mobile, 3 on desktop */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Adjust font size for mobile */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2rem !important;
+  }
+}
+
+/* src/app/app.component.css */
+
+.app-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidenav-container {
+  flex: 1; /* Fills the rest of the height below the toolbar */
+  height: 100%; 
+}
+
+/* This targets the specific area where your Home/Gallery lives */
+mat-sidenav-content {
+  height: 100%;
+  overflow-y: auto; /* This allows the inner area to scroll correctly */
+}
+
+
+
+/* 1. Kill the default Material gray background for all links */
+.sidenav mat-nav-list .mat-mdc-list-item {
+  background-color: transparent !important;
+  transition: background-color 0.2s ease;
+}
+
+/* 2. Style ONLY the link Angular says is active */
+/* Using 'active-link' because that's what's in your HTML */
+.sidenav mat-nav-list a.active-link {
+  background-color: rgba(63, 81, 181, 0.15) !important; /* Soft Primary Tint */
+  border-right: 4px solid #3f51b5; /* Visual indicator on the right */
+}
+
+/* 3. Text & Icon color for the active state */
+.active-link .mat-mdc-list-item-title,
+.active-link mat-icon {
+  color: #3f51b5 !important;
+  font-weight: bold;
+}
+
+/* 4. Fix for the 'collapsed' center icons */
+.sidenav.collapsed .active-link {
+  border-right: 4px solid #3f51b5;
+  border-left: none;
+}
+
+/* 1. Kill the default gray 'state layer' and 'focus indicator' for all items */
+::ng-deep .mat-mdc-list-item .mat-mdc-focus-indicator,
+::ng-deep .mat-mdc-list-item .mat-mdc-item-state-layer {
+  background-color: transparent !important;
+  opacity: 0 !important;
+}
+
+/* 2. Reset the base background of the link itself */
+.sidenav mat-nav-list a.mat-mdc-list-item {
+  background-color: transparent !important;
+  transition: background-color 0.2s ease;
+}
+
+/* 3. Re-enable the background ONLY for the active link */
+.sidenav mat-nav-list a.mat-mdc-list-item.active-link {
+  background-color: rgba(63, 81, 181, 0.1) !important; /* Soft Indigo */
+  color: #3f51b5 !important;
+  border-right: 4px solid #3f51b5; /* Adds that sharp blue bar on the right */
+}
+
+/* 4. Match the icon color to the active text */
+.active-link mat-icon {
+  color: #3f51b5 !important;
+}
+
+/* 5. Clean up the hover state so it doesn't look 'stuck' */
+.sidenav mat-nav-list a.mat-mdc-list-item:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}

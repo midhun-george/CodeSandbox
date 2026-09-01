@@ -1,0 +1,81 @@
+<button *ngIf="isAdmin" (click)="toggleTestMode()" style="position: fixed; bottom: 10px; right: 10px; z-index: 999;">
+  Toggle Match Glow
+</button>
+
+<div class="app-container">
+  <mat-toolbar color="primary" class="main-toolbar">
+    <button mat-icon-button (click)="sidenav.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span>Midhun</span>
+    <span style="flex: 1 1 auto;"></span> 
+    <button mat-icon-button (click)="themeService.toggleTheme()">
+      <mat-icon>{{ themeService.isDark ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+  </mat-toolbar>
+<!-- <app-rubiks-cube/> -->
+  <mat-sidenav-container class="sidenav-container" autosize>
+    <mat-sidenav #sidenav 
+                 [mode]="isMobile ? 'over' : 'side'" 
+                 [opened]="!isMobile" 
+                 class="sidenav"
+                 [class.collapsed]="isCollapsed && !isMobile">
+      
+
+
+      <mat-nav-list>
+        <a mat-list-item routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" (click)="handleMenuClick()">
+          <mat-icon matListItemIcon>home</mat-icon>
+          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Home</span>
+        </a>
+
+        <a mat-list-item routerLink="/gallery" routerLinkActive="active-link" (click)="handleMenuClick()">
+          <mat-icon matListItemIcon>photo_library</mat-icon>
+          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Gallery</span>
+        </a>
+
+        <a mat-list-item routerLink="/about" routerLinkActive="active-link" (click)="handleMenuClick()">
+          <mat-icon matListItemIcon>person</mat-icon>
+          <span matListItemTitle *ngIf="!isCollapsed || isMobile">About</span>
+        </a>
+
+        <a mat-list-item routerLink="/roadmap" routerLinkActive="active-link" (click)="handleMenuClick()">
+          <mat-icon matListItemIcon>person</mat-icon>
+          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Roadmap</span>
+        </a>
+
+        <a mat-list-item routerLink="/contact" routerLinkActive="active-link" (click)="handleMenuClick()">
+          <mat-icon matListItemIcon>mail</mat-icon>
+          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Contact</span>
+        </a>
+
+        <a mat-list-item routerLink="/blog" routerLinkActive="active-link" (click)="handleMenuClick()">
+          <mat-icon matListItemIcon>description</mat-icon>
+          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Blog</span>
+        </a>
+
+        <div [class.match-live-mode]="isMatchLive$ | async">
+          <a routerLink="/inbox" *ngIf="isAdmin" class="nav-item">
+            <i class="fas fa-inbox"></i> Inbox
+          </a>
+        </div>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <div class="page-content" [class.match-live-mode]="(isMatchLive$ | async)">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+     
+  <div class="sidebar-footer">
+    <small (click)="isLoginVisible = true" style="cursor:pointer; opacity: 0.3;">Admin</small>
+    <div class="admin-stats" *ngIf="supabaseService.authStatus$ | async">
+      <div class="stats-badge">
+        <i class="fas fa-chart-line"></i>
+        <span>Total Visits: {{ displayCount }}</span>
+      </div>
+    </div>
+  </div>
+</div>

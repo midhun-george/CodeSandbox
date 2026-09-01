@@ -1,0 +1,11 @@
+<h2 mat-dialog-title>Edit Image Details</h2>
+<mat-dialog-content>
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Image Title</mat-label>
+    <input matInput [(ngModel)]="data.title">
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSave()">Save Changes</button>
+</mat-dialog-actions>

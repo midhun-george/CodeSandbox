@@ -1,0 +1,222 @@
+/* Style the Markdown output */
+markdown h1, markdown h2 {
+  color: var(--primary-indigo);
+  margin-top: 1.5rem;
+}
+
+markdown a {
+  color: var(--accent-pink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+markdown a:hover {
+  text-decoration: underline;
+}
+
+markdown blockquote {
+  border-left: 4px solid var(--primary-indigo);
+  padding-left: 1rem;
+  font-style: italic;
+  color: #555;
+}
+
+:root {
+  --primary-indigo: #3f51b5;
+  --accent-pink: #ff4081;
+  --bg-light: #f8f9fa;
+  --text-dark: #2c3e50;
+  --text-muted: #6c757d;
+}
+
+.blog-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: var(--bg-light);
+}
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.post-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid #eee;
+}
+
+.post-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(63, 81, 181, 0.15); /* Indigo-tinted shadow */
+}
+
+.post-thumb {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background-color: #e0e0e0;
+}
+
+.post-content {
+  padding: 1.5rem;
+}
+
+.post-date {
+  color: var(--accent-pink);
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.post-content h3 {
+  color: var(--primary-indigo);
+  margin: 0.5rem 0;
+  font-size: 1.4rem;
+}
+
+.read-more-link {
+  background: transparent;
+  color: var(--primary-indigo);
+  border: 1px solid var(--primary-indigo);
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-top: 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.read-more-link:hover {
+  background: var(--primary-indigo);
+  color: white;
+}
+
+.blog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 1rem;
+}
+
+.add-post-btn {
+  background-color: var(--accent-pink);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.add-post-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 64, 129, 0.3);
+}
+
+.admin-editor {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  border-left: 5px solid var(--primary-indigo);
+  margin-bottom: 3rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+textarea {
+  width: 100%;
+  min-height: 300px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  resize: vertical;
+  margin-bottom: 1rem;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-indigo);
+}
+
+.admin-editor-card {
+  animation: fadeIn 0.4s ease-out;
+  border-top: 4px solid var(--accent-pink); /* Pink accent top border */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* blog.component.css */
+.post-thumb {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 3px solid var(--primary-indigo); /* Indigo accent under the image */
+  transition: transform 0.5s ease;
+}
+
+.post-card:hover .post-thumb {
+  transform: scale(1.05); /* Subtle zoom on hover */
+}
+
+.thumbnail-preview img {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  border: 2px solid var(--accent-pink); /* Pink border for the admin preview */
+  object-fit: cover;
+}
+
+a.read-more-link .mat-icon {position: relative;top: 7px;}
+
+/* Container for the entire admin section */
+.admin-editor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+/* Make inputs full width and modern */
+.title-input, .modern-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1.1rem;
+}
+
+/* Ensure the Quill editor isn't squashed */
+quill-editor {
+  display: block;
+  width: 100%;
+}
+
+/* Style the toolbar and container specifically */
+::ng-deep .ql-toolbar.ql-snow {
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  background-color: #f8f9fa;
+}
+
+::ng-deep .ql-container.ql-snow {
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  min-height: 300px;
+}

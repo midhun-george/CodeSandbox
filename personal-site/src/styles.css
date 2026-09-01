@@ -1,0 +1,404 @@
+/* You can add global styles to this file, and also import other style files */
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+@import "../node_modules/quill/dist/quill.snow.css";
+@import "../node_modules/quill/dist/quill.bubble.css";
+
+
+/* --- Global Theme Variables --- */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #333333;
+  --sidebar-bg: #ffffff;
+  --toolbar-bg: #3f51b5; /* Indigo */
+  --card-bg: #f5f7fa;
+}
+
+/* Dark Theme Overrides */
+.dark-theme {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --sidebar-bg: #1e1e1e;
+  --toolbar-bg: #000000; /* Black toolbar for dark mode */
+  --card-bg: #2d2d2d;
+}
+
+/* --- Component Overrides --- */
+
+/* 1. The Main Container */
+.app-container {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color);
+}
+
+/* 2. The Sidenav & Container (The part that usually stays white) */
+.dark-theme mat-sidenav-container,
+.dark-theme mat-sidenav {
+  background-color: var(--sidebar-bg) !important;
+  color: var(--text-color) !important;
+}
+
+/* 3. The Toolbar */
+mat-toolbar.main-toolbar {
+  background-color: var(--toolbar-bg) !important;
+  color: white !important;
+}
+
+/* 4. Fix for the Page Content Area */
+mat-sidenav-content {
+  background-color: var(--bg-color) !important;
+}
+/* Force a height so it doesn't stay flat */
+.ql-container {
+  min-height: 250px;
+  background-color: white;
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+/* src/styles.css */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* This kills the outer scrollbar */
+}
+.home-container, .gallery-container {
+  min-height: 100%; /* Grow as needed, but don't force a giant height */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  background-color: #3f51b5;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(63, 81, 181, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: #303f9f;
+  box-shadow: 0 6px 20px rgba(63, 81, 181, 0.4);
+  transform: scale(1.02);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #3f51b5;
+  color: #3f51b5;
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-weight: 600;
+  margin-left: 15px;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: #3f51b5;
+  color: white;
+}
+/* gallery.component.css */
+.toggle-container {
+  background: rgba(255, 255, 255, 0.05); /* Subtle dark grey background */
+  border-radius: 30px;
+  padding: 5px;
+  display: inline-flex;
+}
+
+.active-tab {
+  background-color: #3f51b5; /* Match your sidebar blue */
+  box-shadow: 0 0 15px rgba(63, 81, 181, 0.5);
+}
+
+
+/* The Match Day Glow */
+.match-live-mode {
+  --accent-pink: #ff4081;
+  --glow-color: rgba(255, 64, 129, 0.6);
+
+  /* Make the header glow */
+  mat-toolbar {
+    box-shadow: 0 0 15px var(--glow-color);
+    border-bottom: 2px solid var(--accent-pink);
+    transition: all 0.5s ease;
+  }
+
+  /* Make the MG Favicon/Logo pulse */
+  .navbar-logo {
+    filter: drop-shadow(0 0 8px var(--accent-pink));
+    animation: pulse-pink 2s infinite;
+  }
+}
+
+@keyframes pulse-pink {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Ensure this is in the GLOBAL styles.css */
+.match-live-mode {
+  /* This creates the "Outer Glow" on the whole screen */
+  box-shadow: inset 0 0 50px rgba(255, 64, 129, 0.3);
+  min-height: 100vh;
+  display: block;
+  transition: all 0.5s ease-in-out;
+}
+
+/* Target the Toolbar specifically when Match Mode is on */
+.match-live-mode mat-toolbar {
+  background-color: #ff4081 !important; /* Switch Indigo to Pink */
+  color: white !important;
+  box-shadow: 0 0 20px rgba(255, 64, 129, 0.8) !important;
+}
+
+/* Target your "MG" logo/favicon in the navbar */
+.match-live-mode .navbar-logo {
+  filter: brightness(0) invert(1); /* Makes the logo white for contrast */
+  transform: scale(1.1);
+}
+
+/* Force the Quill Snow Theme colors and icons to appear */
+@import "~quill/dist/quill.snow.css";
+
+::ng-deep .ql-snow .ql-picker {
+    color: #444 !important;
+}
+
+::ng-deep .ql-snow .ql-stroke {
+    stroke: #444 !important; /* This makes the lines of the icons visible */
+}
+
+::ng-deep .ql-snow .ql-fill {
+    fill: #444 !important; /* This makes solid icons visible */
+}
+
+::ng-deep .ql-editor {
+    min-height: 250px;
+    background-color: #fff;
+    font-family: 'Inter', sans-serif;
+}
+
+
+
+/* 1. Force the Material state layers to disappear for all items */
+mat-nav-list .mat-mdc-list-item {
+    --mdc-list-list-item-selected-container-color: transparent !important;
+    --mdc-list-list-item-focus-state-layer-color: transparent !important;
+    --mdc-list-list-item-hover-state-layer-color: transparent !important;
+    background-color: transparent !important;
+}
+
+/* 2. Target the internal state layer directly to be absolutely sure */
+::ng-deep .mat-mdc-list-item .mat-mdc-item-state-layer {
+    background-color: transparent !important;
+    opacity: 0 !important;
+}
+
+/* 3. Re-apply your custom color ONLY to the true active link */
+.active-link {
+    background-color: rgba(63, 81, 181, 0.1) !important; /* Light Indigo highlight */
+    color: #3f51b5 !important;
+    font-weight: bold;
+}
+
+.active-link mat-icon {
+    color: #3f51b5 !important;
+}
+
+
+button.view-fixtures-btn {
+    color: #000 !important;
+}
+
+
+.dark-theme .ql-container {
+  background-color: #2d2d2d !important;
+  color: #e0e0e0 !important;
+  border-color: #444 !important;
+}
+
+.dark-theme .ql-editor.ql-blank::before {
+  color: #888 !important;
+}
+
+.dark-theme .ql-toolbar {
+  background-color: #eee !important; /* Keep toolbar light so icons stay visible */
+  border-radius: 8px 8px 0 0;
+}
+
+/* --- Deep Dark Mode Overrides --- */
+.dark-theme {
+  --bg-color: #121212;
+  --surface-color: #1e1e1e;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+}
+
+/* Force the main background and card surfaces */
+.dark-theme .app-container,
+.dark-theme mat-sidenav-content,
+.dark-theme .home-container {
+  background-color: var(--bg-color) !important;
+}
+
+/* Target the Hero Section and Now Card specifically */
+.dark-theme .hero-section,
+.dark-theme .now-card,
+.dark-theme .feature-card {
+  background: var(--surface-color) !important;
+  border: 1px solid #333 !important;
+  color: var(--text-primary) !important;
+}
+
+/* Fix for the light text on dark background */
+.dark-theme h1, 
+.dark-theme h2, 
+.dark-theme p,
+.dark-theme .now-list li {
+  color: var(--text-primary) !important;
+}
+
+.dark-theme .now-footer {
+  color: var(--text-secondary) !important;
+}
+
+/* Update cards and sections for Dark Mode */
+.dark-theme .hero-section,
+.dark-theme .now-card,
+.dark-theme .feature-card,
+.dark-theme .interest-card,
+.dark-theme .activity-card {
+  background: #1e1e1e !important; /* Dark surface color */
+  border: 1px solid #333 !important;
+  color: #ffffff !important;
+}
+
+/* Fix text contrast in Dark Mode */
+.dark-theme h1, 
+.dark-theme h2, 
+.dark-theme p, 
+.dark-theme .now-list li,
+.dark-theme .stat-label {
+  color: #ffffff !important;
+}
+
+.dark-theme .now-footer {
+  color: #888 !important;
+}
+
+
+/* Side Menu Dark Mode Overrides */
+.dark-theme mat-sidenav {
+  background-color: #1a1a1a !important;
+}
+
+.dark-theme .mat-mdc-list-item {
+  color: #bbbbbb !important; /* Inactive text */
+}
+
+.dark-theme .mat-mdc-list-item mat-icon {
+  color: #bbbbbb !important;
+}
+
+/* Truly Active Link in Dark Mode */
+.dark-theme .active-link {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #3f51b5 !important; /* Your primary blue */
+}
+
+.dark-theme .active-link mat-icon {
+  color: #3f51b5 !important;
+}
+.dark-theme .mdc-list-item__content, .dark-theme .mat-mdc-list-item-title{
+  color:#FFF !important;
+}
+
+.dark-theme .info-section, .dark-theme .contact-card, .dark-theme .post-card {
+  background: #1e1e1e !important; /* Dark surface color */
+  border: 1px solid #333 !important;
+  color: #f0f0f0 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+.dark-theme .contact-container, 
+.dark-theme .get-in-touch-card {
+  background: #1e1e1e !important;
+}
+
+.dark-theme label, 
+.dark-theme .mat-form-field-label {
+  color: #ffffff !important;
+}
+
+/* If you are using standard inputs */
+.dark-theme input, 
+.dark-theme textarea {
+  background: #2a2a2a !important;
+  color: white !important;
+  border: 1px solid #444 !important;
+}
+
+.dark-theme .custom-dialog-container .mat-mdc-dialog-container .mdc-dialog__surface {
+  background: rgba(30, 30, 30, 0.95) !important;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(218, 41, 28, 0.3);
+  color: white;
+}
+/* Target the dialog container specifically for dark mode */
+.dark-theme .custom-dialog-container .mat-mdc-dialog-container .mdc-dialog__surface {
+  background: rgba(30, 30, 30, 0.95) !important;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(218, 41, 28, 0.3);
+  color: white;
+}
+
+.fixture-row {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.date-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 50px;
+  font-weight: bold;
+  color: #da291c; /* United Red */
+}
+
+.info-col { flex: 1; padding-left: 15px; }
+.teams { font-weight: 600; font-size: 1rem; }
+.meta { font-size: 0.75rem; color: #aaa; }
+/* This targets the overlay container where Dialogs live */
+.dark-theme .mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: #1a1a1a !important; /* Matches your sidenav */
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px !important;
+}
+
+/* Fix the text colors inside the white dialog */
+.dark-theme .mat-mdc-dialog-content {
+  color: #e0e0e0 !important;
+}
+
+/* Specific fix for your fixture rows in dark mode */
+.dark-theme .fixture-row {
+  border-bottom: 1px solid #333;
+}
+
+.dark-theme .info-col .meta {
+  color: #888 !important;
+}
+
+.dark-theme .time-col, .dark-theme .mdc-button__label {
+  color: #ffffff !important;
+}

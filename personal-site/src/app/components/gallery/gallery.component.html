@@ -1,0 +1,94 @@
+<div class="gallery-container">
+  <header class="gallery-header">
+    <h1 (click)="mobileSecretEntry()">My Creative <span class="highlight">Studio</span></h1>
+    
+    <div class="tab-navigation">
+      <button 
+        [class.active]="activeTab() === 'photos'" 
+        (click)="setTab('photos')">
+        <i class="fas fa-camera"></i> Photos
+      </button>
+      <button 
+        [class.active]="activeTab() === 'videos'" 
+        (click)="setTab('videos')">
+        <i class="fas fa-video"></i> Videos
+      </button>
+    </div>
+  </header>
+<div class="media-grid" *ngIf="activeTab() === 'photos'">
+  <div class="media-card" *ngFor="let photo of photos()"> 
+    <img [src]="photo.image_url" [alt]="photo.caption" (click)="openLightbox(photo)">
+  </div>
+</div>
+
+<div class="media-grid" *ngIf="activeTab() === 'videos'">
+  <div class="media-card" *ngFor="let video of videos()">
+    <video controls [src]="video.image_url"></video>
+  </div>
+</div>
+
+  <!-- 
+  <div class="media-grid" *ngIf="activeTab() === 'photos'">
+    <div class="media-card" *ngFor="let photo of photos">
+      <img [src]="photo.url" [alt]="photo.caption" (click)="openLightbox(photo)">
+    </div>
+  </div>
+
+  <div class="media-grid" *ngIf="activeTab() === 'videos'">
+    <div class="media-card video-card" *ngFor="let video of videos">
+      <video controls>
+        <source [src]="video.url" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <p class="video-caption">{{ video.caption }}</p>
+    </div>
+  </div>
+</div> -->
+<div class="login-overlay" *ngIf="!isAdmin && isLoginVisible">
+  <div class="login-card">
+    <h2>Admin Login</h2>
+    <p>Access management tools</p>
+    
+    <div class="input-group">
+      <input #email type="email" placeholder="Email" class="login-input">
+      <input #password type="password" placeholder="Password" class="login-input">
+    </div>
+
+    <div class="login-actions">
+      <button class="btn-cancel" (click)="isLoginVisible = false">Cancel</button>
+      <button class="btn-primary" (click)="handleLogin(email.value, password.value)">Sign In</button>
+    </div>
+  </div>
+</div>
+
+
+<button *ngIf="isAdmin" (click)="handleLogout()">Logout</button>
+<mat-progress-bar mode="indeterminate" *ngIf="isUploading"></mat-progress-bar>
+
+<div class="gallery-grid">
+  <div class="image-card" *ngFor="let img of images">
+    <img [src]="img.image_url" [alt]="img.title">
+
+    <div class="actions-overlay">
+      <button class="icon-btn download" (click)="downloadImage(img.image_url, img.title)">
+        <i class="fas fa-download"></i> </button>
+      
+      <button class="icon-btn delete" *ngIf="isAdmin" (click)="deleteImage(img)">
+        <i class="fas fa-trash"></i>
+      </button>
+    </div>
+  </div>
+</div>
+<input type="file" #fileInput (change)="onFileSelected($event)" style="display: none">
+
+<div class="fab-container" *ngIf="isAdmin">
+  <input type="file" #fileInput (change)="onFileSelected($event)" hidden>
+  <button class="fab" (click)="fileInput.click()">
+    <i class="fas fa-plus"></i>
+  </button>
+</div>
+<!-- <div class="admin-controls" *ngIf="isAdmin">
+  <button mat-fab color="primary" (click)="openUploadDialog()">
+    <mat-icon>upload</mat-icon>
+  </button>
+</div> -->

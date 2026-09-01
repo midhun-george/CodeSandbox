@@ -1,0 +1,40 @@
+<h2 mat-dialog-title class="dialog-header">MUFC Schedule</h2>
+
+<mat-dialog-content>
+  <!-- Loading State -->
+  <div *ngIf="isLoading()" class="loading-state">
+    Loading fixtures...
+  </div>
+
+  <!-- Fixtures List -->
+  <div *ngIf="!isLoading()">
+    <div *ngFor="let match of fixturesNew()" 
+         class="fixture-row" 
+         [class.home-game]="match.isHome">
+
+      <div class="date-col">
+        <span class="day">{{ match.date | date:'dd' }}</span>
+        <span class="month">{{ match.date | date:'MMM' }}</span>
+      </div>
+
+      <div class="info-col">
+        <div class="teams-row">
+          <span class="teams">
+            <ng-container *ngIf="match.isHome">MUFC vs {{ match.opponent }}</ng-container>
+            <ng-container *ngIf="!match.isHome">{{ match.opponent }} vs MUFC</ng-container>
+          </span>
+          <span *ngIf="match.isHome" class="home-badge">HOME</span>
+        </div>
+        <div class="meta">{{ match.competition }} • {{ match.venue }}</div>
+      </div>
+
+<div class="time-col">
+  <span *ngIf="match.status === 'FINISHED'" class="score-text" [ngClass]="match.outcome">{{ match.score }}</span>
+  <span *ngIf="match.status !== 'FINISHED'" class="time-text">{{ match.time }}</span>
+</div>
+    </div>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

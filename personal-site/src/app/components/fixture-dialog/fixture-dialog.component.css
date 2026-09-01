@@ -1,0 +1,133 @@
+/* Target the dialog container specifically for dark mode */
+.dark-theme .custom-dialog-container .mat-mdc-dialog-container .mdc-dialog__surface {
+  background: rgba(30, 30, 30, 0.95) !important;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(218, 41, 28, 0.3);
+  color: white;
+}
+
+.fixture-row {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.date-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 50px;
+  font-weight: bold;
+  color: #da291c; /* United Red */
+}
+
+.info-col { flex: 1; padding-left: 15px; }
+.teams { font-weight: 600; font-size: 1rem; }
+.meta { font-size: 0.75rem; color: #aaa; }
+
+/* This targets the overlay container where Dialogs live */
+.dark-theme .mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: #1a1a1a !important; /* Matches your sidenav */
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px !important;
+}
+
+/* Fix the text colors inside the white dialog */
+.dark-theme .mat-mdc-dialog-content {
+  color: #e0e0e0 !important;
+}
+
+/* Specific fix for your fixture rows in dark mode */
+.dark-theme .fixture-row {
+  border-bottom: 1px solid #333;
+}
+
+.dark-theme .info-col .meta {
+  color: #888 !important;
+}
+
+.dark-theme .time-col {
+  color: #ffffff !important;
+}
+
+/* Ensure the dialog content has a scrollbar if the list is long */
+.mat-mdc-dialog-content {
+  max-height: 65vh !important; /* Limits height to 65% of the screen */
+  overflow-y: auto !important;  /* Forces vertical scroll */
+  padding: 0 16px !important;
+}
+
+/* Optional: Make the scrollbar look better in Dark Mode */
+.mat-mdc-dialog-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mat-mdc-dialog-content::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+.mat-mdc-dialog-content::-webkit-scrollbar-thumb:hover {
+  background: #da291c; /* United Red scrollbar on hover */
+}
+
+/* Badge Style */
+.home-badge {
+  background: #da291c; /* United Red */
+  color: white;
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* Subtle row difference for home games */
+.dark-theme .home-game {
+  background: rgba(218, 41, 28, 0.05); /* Very subtle red tint */
+  border-left: 3px solid #da291c; /* Red stripe on the left */
+}
+
+/* Layout adjustment to keep badge and teams together */
+.teams-row {
+  display: flex;
+  align-items: center;
+}
+
+/* Fix right side alignment & visibility */
+.time-col {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 80px;
+  text-align: right;
+  margin-left: auto; /* Pushes content strictly to the far right */
+}
+
+/* Light high-contrast text for Finished Match Scores */
+.score-text {
+  
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+}
+
+/* Golden color when MUFC wins */
+.score-text.WIN {
+  color: #fbbf24;
+}
+
+/* Red color when MUFC loses */
+.score-text.LOSS {
+  color: #ef4444;
+}
+
+/* Light high-contrast text for Upcoming Kickoff Times */
+.time-text {
+  color: #38bdf8; /* Soft bright blue accent */
+  font-weight: 700;
+  font-size: 0.9rem;
+}

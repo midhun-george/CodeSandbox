@@ -1,0 +1,27 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { HomeComponent } from './components/home/home.component';
+import { AboutComponent } from './components/about/about.component';
+import { GalleryComponent } from './components/gallery/gallery.component';
+import { ContactComponent } from './components/contact/contact.component';
+import { InboxComponent } from './components/inbox/inbox.component';
+import { BlogComponent } from './components/blog/blog.component';
+import { PostDetailComponent } from './components/post-detail/post-detail.component';
+import { RoadmapComponent } from './components/roadmap/roadmap.component';
+
+const routes: Routes = [
+  { path: '', component: HomeComponent, pathMatch: 'full' },
+  { path: 'about', component: AboutComponent },
+  { path: 'gallery', component: GalleryComponent },
+  { path: 'contact', component: ContactComponent },
+  { path: 'inbox', component: InboxComponent },
+  { path: 'blog', component: BlogComponent },
+  {path:'roadmap', component:RoadmapComponent},
+  { path: 'blog/:id', component: PostDetailComponent },
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }

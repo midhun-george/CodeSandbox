@@ -1,0 +1,22 @@
+<div class="container detail-view" *ngIf="post; else loadingTpl">
+  <button mat-button routerLink="/blog" class="back-btn">
+    <mat-icon>chevron_left</mat-icon> Back to Journal
+  </button>
+
+  <article>
+    <img [src]="post.thumbnail_url" class="detail-hero" *ngIf="post.thumbnail_url">
+    
+    <h1 [style.color]="'var(--primary-indigo)'">{{ post.title }}</h1>
+    <div class="post-meta">Published on {{ post.created_at | date }}</div>
+
+    <div class="content-body">
+      <markdown [data]="post.content"></markdown>
+    </div>
+  </article>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loader">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+</ng-template>

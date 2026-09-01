@@ -1,0 +1,57 @@
+<div class="roadmap-container">
+  <div class="roadmap-header">
+    <h2 class="title">Career Roadmap & Key Milestones</h2>
+    <div class="filter-group">
+      <button 
+        [class.active]="activeCategory() === 'ALL'" 
+        (click)="setCategory('ALL')">All</button>
+      <button 
+        [class.active]="activeCategory() === 'work'" 
+        (click)="setCategory('work')">💼 Experience</button>
+      <button 
+        [class.active]="activeCategory() === 'project'" 
+        (click)="setCategory('project')">🚀 Projects</button>
+      <button 
+        [class.active]="activeCategory() === 'education'" 
+        (click)="setCategory('education')">🎓 Education</button>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div 
+      *ngFor="let item of filteredMilestones()" 
+      class="timeline-item">
+      
+      <!-- Date Node with continuous vertical line -->
+      <div class="timeline-node">
+        <span class="year-badge">{{ item.year }}</span>
+        <div class="node-line"></div>
+      </div>
+
+      <!-- Card -->
+      <div class="timeline-card" (click)="toggleExpand(item.id)">
+        <div class="card-header">
+          <div>
+            <span class="category-tag {{ item.category }}">{{ item.category }}</span>
+            <h3 class="role-title">{{ item.title }}</h3>
+            <span class="context">{{ item.companyOrContext }}</span>
+          </div>
+          <span class="chevron">{{ expandedId() === item.id ? '▲' : '▼' }}</span>
+        </div>
+
+        <p class="description">{{ item.description }}</p>
+
+        <div *ngIf="expandedId() === item.id" class="expanded-content">
+          <ul class="details-list">
+            <li *ngFor="let detail of item.details">{{ detail }}</li>
+          </ul>
+
+          <div class="skills-row">
+            <span *ngFor="let skill of item.skills" class="skill-pill">{{ skill }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

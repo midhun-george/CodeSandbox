@@ -1,0 +1,25 @@
+<p>inbox works!</p>
+<div class="inbox-container">
+  <h2>Messages Received</h2>
+  
+  <div *ngIf="loading" class="loader">Loading messages...</div>
+
+  <div *ngIf="!loading && messages.length === 0" class="empty-state">
+    No messages yet.
+  </div>
+
+  <div class="message-list">
+    <div class="message-card" *ngFor="let msg of messages">
+      <div class="message-header">
+        <strong>{{ msg.name }}</strong>
+        <span class="date">{{ msg.created_at | date:'short' }}</span>
+      </div>
+      <div class="email-text">{{ msg.email }}</div>
+      <p class="body-text">{{ msg.message }}</p>
+      
+      <button class="delete-btn" (click)="deleteMessage(msg.id)">
+        <i class="fas fa-trash"></i> Delete
+      </button>
+    </div>
+  </div>
+</div>

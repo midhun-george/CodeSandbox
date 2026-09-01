@@ -1,0 +1,394 @@
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+
+.image-card {
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.image-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.image-container {
+  height: 200px;
+  overflow: hidden;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* This makes all images same size without stretching */
+}
+
+.image-card {
+  position: relative; /* Crucial for absolute positioning */
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.image-card img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* Dark gradient at the bottom so icons are visible on light images */
+.actions-overlay {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  padding: 15px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.3s ease;
+}
+
+.image-card:hover .actions-overlay {
+  opacity: 1; /* Show on hover */
+}
+
+.icon-btn {
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);
+}
+
+.delete:hover {
+  color: #ff4d4d; /* Red for trash */
+}
+
+.gallery-grid {
+  display: grid;
+  /* Adjust '250px' to whatever width you want your images to be */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.image-card {
+  position: relative;
+  width: 100%;
+  /* This forces the container to be a specific height */
+  height: 300px; 
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #f0f0f0; /* Placeholder color while loading */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.image-card img {
+  width: 100%;
+  height: 100%;
+  /* THIS IS THE KEY: It crops the image to fill the box without stretching */
+  object-fit: cover; 
+  display: block;
+}
+
+.fab-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000; /* Keeps it above the images */
+}
+
+.fab {
+  width: 60px;
+  height: 60px;
+  background-color: #3f51b5; /* Professional blue - match your header! */
+  color: white;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.fab:hover {
+  transform: scale(1.1);
+  background-color: #303f9f;
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Dimmed background */
+  backdrop-filter: blur(4px); /* Blur the gallery behind it */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.login-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box; /* Prevents input from overflowing */
+}
+
+.login-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-primary {
+  flex: 1;
+  background: #3f51b5;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  flex: 1;
+  background: #f5f5f5;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tab-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 30px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.tab-navigation button {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 1.1rem;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-navigation button:hover {
+  color: #fff;
+}
+
+.tab-navigation button.active {
+  color: #fff;
+}
+
+/* The active underline glow */
+.tab-navigation button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #da291c; /* MUFC Red */
+  box-shadow: 0 0 10px #da291c;
+}
+
+/* Media Grid Layout */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.video-card video {
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gallery-container {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Tab Navigation Styling */
+.tab-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+  position: sticky;
+  top: 20px;
+  z-index: 100;
+}
+
+.tab-navigation button {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #888;
+  padding: 12px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-navigation button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.tab-navigation button.active {
+  background: #da291c; /* MUFC Red */
+  color: white;
+  border-color: #da291c;
+  box-shadow: 0 0 20px rgba(218, 41, 28, 0.4);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Empty State Styling */
+.empty-state {
+  text-align: center;
+  padding: 100px 20px;
+  color: #444;
+  grid-column: 1 / -1;
+}
+
+.empty-state i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.media-grid {
+  display: grid;
+  /* Reduced min-width to 220px to fit more images per row */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+  gap: 16px; /* Tighter gap */
+  padding: 10px;
+}
+
+.media-card {
+  position: relative;
+  border-radius: 8px; /* Slightly smaller radius for a cleaner look */
+  overflow: hidden;
+  background: #1a1a1a;
+  aspect-ratio: 1 / 1; /* Makes them perfect squares like Instagram */
+  transition: all 0.3s ease;
+}
+
+.media-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Crops the image to fill the square nicely */
+  display: block;
+  cursor: pointer;
+  filter: brightness(0.9);
+  transition: filter 0.3s ease, transform 0.5s ease;
+}
+
+.media-card:hover {
+  transform: scale(1.02);
+  z-index: 10;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.media-card:hover img {
+  filter: brightness(1.1);
+  transform: scale(1.1); /* Subtle zoom on hover */
+}
+
+/* Update your gallery.component.css */
+
+.media-toggle-group {
+  background: rgba(255, 255, 255, 0.05); /* Subtle grey background */
+  border-radius: 50px;
+  padding: 4px;
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.toggle-btn {
+  border-radius: 40px;
+  padding: 8px 24px;
+  color: #fff;
+  transition: all 0.3s ease;
+  background: transparent;
+  border: none;
+}
+
+.toggle-btn.active {
+  background: #3f51b5; /* Use your Sidebar Blue here */
+  box-shadow: 0 4px 15px rgba(63, 81, 181, 0.4);
+}

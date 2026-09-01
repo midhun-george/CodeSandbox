@@ -1,0 +1,134 @@
+ <!-- Spotify Widget placed inside the sidebar -->
+<div class="sidebar-spotify-wrapper">
+        <app-spotify-now-playing></app-spotify-now-playing>
+      </div>
+<div class="home-container">
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>{{ getGreeting() }}, I'm <span class="highlight">Midhun</span></h1>
+      <p class="subtitle">Just a place where I share my photos and projects.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" routerLink="/gallery">
+          <i class="fas fa-camera"></i> My Photos
+        </button>
+        <button class="btn-outline" routerLink="/about">
+          A bit about me
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="now-container">
+    <div class="now-card">
+      <div class="now-header">
+        <span class="status-dot"></span>
+        <h3>What I'm up to now</h3>
+      </div>
+      <ul class="now-list">
+        <li>📍 Living in London</li>
+        <li>⚽ Watching the Premier League (GGMU! 🔴)</li>
+        <li>📸 Learning night photography</li>
+        <li>🚀 Experimenting with Angular animations</li>
+      </ul>
+      <p class="now-update-tag">Last updated: Jan 2026</p>
+    </div>
+  </section>
+
+  <section class="interests-grid">
+    <div class="interest-card">
+      <i class="fas fa-futbol"></i>
+      <h3>Football</h3>
+      <p>Huge Manchester United fan. Love visiting Old Trafford. <strong>GGMU!</strong> 🔴⚪⚫</p>
+    </div>
+    <div class="interest-card">
+      <i class="fas fa-plane"></i>
+      <h3>Travel</h3>
+      <p>Exploring new places and capturing moments through my lens.</p>
+    </div>
+    <div class="interest-card">
+      <i class="fas fa-code"></i>
+      <h3>Coding</h3>
+      <p>I enjoy building cool tools like this website.</p>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Want to see my full professional journey?</h2>
+    <button class="btn-primary" routerLink="/about">Go to About Me</button>
+  </section>
+
+<div class="home-container">
+  <section class="photo-teaser" *ngIf="photos && photos.length > 0">
+    <div class="teaser-header">
+      <h3>Night Photography</h3>
+      <a routerLink="/gallery" class="view-all">View Full Gallery</a>
+    </div>
+    
+    <div class="filmstrip">
+      <div class="teaser-card" *ngFor="let p of photos" (click)="openLightbox(p)">
+        <img [src]="p.image_url" [alt]="p.caption">
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" *ngIf="selectedPhoto()" (click)="closeLightbox()">
+    <button class="close-btn" (click)="closeLightbox()">&times;</button>
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <img [src]="selectedPhoto()?.image_url" [alt]="selectedPhoto()?.caption">
+      <p class="caption">{{ selectedPhoto()?.caption }}</p>
+    </div>
+  </div>
+  
+
+    <section class="admin-panel" *ngIf="supabaseService.authStatus$ | async">
+      <div class="admin-card">
+        <h3>Admin Dashboard</h3>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-label">Total Visits</span>
+            <span class="stat-value">{{ visitorCount }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+
+    <div class="mufc-corner-card" [class.live-mode]="isLive">
+      <div class="card-header">
+        <span class="live-indicator" [class.pulsing]="isLive"></span>
+        <span class="label">{{ isLive ? 'MATCH LIVE' : 'LATEST RESULT' }}</span>
+      </div>
+      
+      <div class="support-widget">
+        <button class="cheer-btn" (click)="incrementSupport()">
+          <span class="icon">⚽</span>
+          <span class="count">{{ supportCount() }}</span>
+        </button>
+        <div class="rank-tag">{{ supportRank() }}</div>
+      </div>
+
+      <div class="match-content" >
+        <div class="team">
+          <span class="team-name">{{ mufcMatch?.homeTeam.tla || 'MU' }}</span>
+        </div>
+        <div class="score-pill">
+          {{ mufcMatch?.score.fullTime.home ?? 0 }} : {{ mufcMatch?.score.fullTime.away ?? 0 }}
+        </div>
+        <div class="team">
+          <span class="team-name">{{ mufcMatch?.awayTeam.tla || 'WHU' }}</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span *ngIf="!isLive">{{ mufcMatch?.utcDate | date:'dd MMM' }} •</span> GGMU 🔴
+      </div>
+
+      <div class="card-footer-actions">
+  <button class="view-fixtures-btn" (click)="openFixtures()">
+    <span>FULL SCHEDULE</span>
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</div>
+    </div>
+  
+</div>

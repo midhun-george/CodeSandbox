@@ -1,0 +1,5 @@
+# Proxy API requests to avoid CORS
+/api/* https://api.football-data.org/v4/:splat  200!
+
+# SPA Routing (Must be LAST)
+/* /index.html  200
