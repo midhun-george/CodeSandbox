@@ -402,3 +402,15 @@ button.view-fixtures-btn {
 .dark-theme .time-col, .dark-theme .mdc-button__label {
   color: #ffffff !important;
 }
+
+
+/* Force CDK Overlay container to sit above App Header & Sidebar */
+.cdk-overlay-container {
+  z-index: 99999 !important;
+}
+
+/* Ensure backdrop covers every pixel of the screen */
+.cdk-overlay-dark-backdrop {
+  background: rgba(0, 0, 0, 0.88) !important;
+  backdrop-filter: blur(8px) !important;
+}

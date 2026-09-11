@@ -1,245 +1,329 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, HostListener, signal, TemplateRef, ViewChild, ViewContainerRef, OnInit, OnDestroy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { SupabaseService } from '../../services/supabase.service'; // Adjust the path to your service file
+import { SupabaseService } from '../../services/supabase.service';
 import { UploadDialogComponent } from 'src/app/upload-dialog/upload-dialog.component';
 import { EditDialogComponent } from 'src/app/edit-dialog/edit-dialog.component';
+import { Overlay, OverlayRef } from '@angular/cdk/overlay';
+import { TemplatePortal } from '@angular/cdk/portal';
+import * as ExifReader from 'exifreader';
+import { RealtimeChannel } from '@supabase/supabase-js';
+
 @Component({
   selector: 'app-gallery',
   templateUrl: './gallery.component.html',
   styleUrls: ['./gallery.component.css']
 })
-export class GalleryComponent {
+export class GalleryComponent implements OnInit, OnDestroy {
+  @ViewChild('lightboxTemplate') lightboxTemplate!: TemplateRef<any>;
+  private overlayRef: OverlayRef | null = null;
+  private realtimeChannel: RealtimeChannel | null = null;
+  
   images: any[] = [];
   isLoginVisible = false;
   private tapCount = 0;
   isUploading = false;
-  activeTab = signal<'photos' | 'videos'>('photos');
-
-  // Inject the service here
-  constructor(private supabase: SupabaseService, private dialog: MatDialog) { }
-
   isAdmin = false;
 
-  setTab(tab: 'photos' | 'videos') {
-    this.activeTab.set(tab);
-  }
+  activeTab = signal<'photos' | 'videos'>('photos');
+  photos = signal<any[]>([]);
+  videos = signal<any[]>([]);
+  selectedPhoto = signal<any | null>(null);
+
+  constructor(
+    private supabase: SupabaseService, 
+    private dialog: MatDialog,
+    private overlay: Overlay,
+    private viewContainerRef: ViewContainerRef
+  ) {}
 
   async ngOnInit() {
-
     this.loadImages();
     this.checkUserStatus();
+    this.setupRealtimeSubscription();
 
     const { data } = await this.supabase.auth.getUser();
     if (data.user?.email === 'midhun.george777@gmail.com') {
       this.isAdmin = true;
     }
   }
-  // This is the function the HTML was looking for!
+
+  ngOnDestroy() {
+    if (this.realtimeChannel) {
+      this.supabase.supabase.removeChannel(this.realtimeChannel);
+    }
+  }
+
+  setupRealtimeSubscription() {
+    // Listen for UPDATE events on portfolio_images (when AI finishes generating tags/captions)
+    this.realtimeChannel = this.supabase.supabase
+      .channel('portfolio-images-updates')
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'portfolio_images' },
+        (payload) => {
+          const updatedRecord = payload.new as Record<string, any>;
+          if (!updatedRecord || !updatedRecord['id']) return;
+
+          // Update main photos signal array
+          this.photos.update(current => 
+            current.map(p => p.id === updatedRecord['id'] ? { ...p, ...updatedRecord } : p)
+          );
+
+          // Safely update active lightbox signal if user has this photo open
+          const currentSelected = this.selectedPhoto();
+          if (currentSelected && currentSelected.id === updatedRecord['id']) {
+            this.selectedPhoto.set({ ...currentSelected, ...updatedRecord });
+          }
+        }
+      )
+      .subscribe();
+  }
+
+  setTab(tab: 'photos' | 'videos') {
+    this.activeTab.set(tab);
+  }
+
+  openLightbox(photo: any) {
+    this.selectedPhoto.set(photo);
+
+    this.overlayRef = this.overlay.create({
+      hasBackdrop: true,
+      backdropClass: 'cdk-overlay-dark-backdrop',
+      positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),
+      scrollStrategy: this.overlay.scrollStrategies.block()
+    });
+
+    const portal = new TemplatePortal(this.lightboxTemplate, this.viewContainerRef);
+    this.overlayRef.attach(portal);
+
+    this.overlayRef.backdropClick().subscribe(() => this.closeLightbox());
+  }
+
+  closeLightbox() {
+    if (this.overlayRef) {
+      this.overlayRef.dispose();
+      this.overlayRef = null;
+    }
+    this.selectedPhoto.set(null);
+  }
+
   openUploadDialog() {
     const dialogRef = this.dialog.open(UploadDialogComponent, {
-      width: '400px',
-
+      width: '400px'
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed', result);
-      // If a file was uploaded, you might want to refresh your gallery here
-    });
-  }
-
-
-  editImage(image: any) {
-    const dialogRef = this.dialog.open(EditDialogComponent, {
-      width: '400px',
-      data: { ...image } // We send a copy of the image data to the dialog
-    });
-
-    dialogRef.afterClosed().subscribe(updatedData => {
-      if (updatedData) {
-        this.saveImageChanges(updatedData);
+      if (result) {
+        this.loadImages();
       }
     });
   }
 
-  async saveImageChanges(updatedImage: any) {
-    // This calls your Supabase service to update the database
-    //const { error } = await this.supabase.updateImage(updatedImage.id, updatedImage);
+  editImage(image: any) {
+    const dialogRef = this.dialog.open(EditDialogComponent, {
+      width: '400px',
+      data: { ...image }
+    });
 
-   // if (!error) {
-      // Refresh your gallery list to show the new title/data
-      this.loadImages();
-   // } else {
-      //alert('Error updating image: ' + error.message);
-    //}
+    dialogRef.afterClosed().subscribe(updatedData => {
+      if (updatedData) {
+        this.saveUpdate(updatedData);
+      }
+    });
   }
 
   async saveUpdate(updatedImage: any) {
-    // Call the method you just created in the service
-    const { error } = await this.supabase.updateImage(updatedImage.id, {
-      title: updatedImage.title
-    });
-
-    if (error) {
-      console.error(error);
-    } else {
+    try {
+      await this.supabase.updateImage(updatedImage.id, {
+        title: updatedImage.title,
+        caption: updatedImage.caption,
+        tags: updatedImage.tags
+      });
       this.loadImages();
+    } catch (error) {
+      console.error('Error updating image record:', error);
+      alert('Failed to save image changes.');
     }
   }
+
   async loadImages() {
     try {
       const data = await this.supabase.getImages();
       if (data) {
-        debugger;
         const videoExtensions = ['.mp4', '.mov', '.webm', '.avi'];
-        // If your Supabase table has a 'type' column:
-        // Filter photos: files that DON'T end in video extensions
-      const photoList = data.filter(item => 
-        !videoExtensions.some(ext => item.image_url.toLowerCase().endsWith(ext))
-      );
-
-      // Filter videos: files that DO end in video extensions
-      const videoList = data.filter(item => 
-        videoExtensions.some(ext => item.image_url.toLowerCase().endsWith(ext))
-      );
-
-      this.photos.set(photoList);
-      this.videos.set(videoList);
         
-        // OR: If you have separate fetch methods:
-        // this.photos.set(await this.supabaseService.getImages());
-        // this.videos.set(await this.supabaseService.getVideos());
+        const photoList = data.filter(item => 
+          !videoExtensions.some(ext => item.image_url?.toLowerCase().endsWith(ext))
+        );
+
+        const videoList = data.filter(item => 
+          videoExtensions.some(ext => item.image_url?.toLowerCase().endsWith(ext))
+        );
+
+        this.photos.set(photoList);
+        this.videos.set(videoList);
+        this.images = data;
       }
     } catch (error) {
       console.error('Error loading studio media:', error);
     }
   }
 
-
   async deleteImage(image: any) {
-  const id = image.id;
-  const path = image.storage_path;
-  const confirmed = confirm(`Delete "${image.title}" permanently?`);
-  
-  if (confirmed) {
-    try {
-      await this.supabase.deleteImageRecord(image.id, image.storage_path);
-      
-      // Update the UI: Filter out the deleted image from the local list
-      this.images = this.images.filter(img => img.id !== image.id);
-      
-      alert('Image deleted successfully');
-    } catch (error: any) {
-      console.error('Delete failed:', error.message);
-      alert('Error deleting image: ' + error.message);
+    const confirmed = confirm(`Delete "${image.title || 'item'}" permanently?`);
+    
+    if (confirmed) {
+      try {
+        await this.supabase.deleteImageRecord(image.id, image.storage_path);
+        
+        this.photos.set(this.photos().filter(img => img.id !== image.id));
+        this.videos.set(this.videos().filter(img => img.id !== image.id));
+        
+        alert('Item deleted successfully');
+      } catch (error: any) {
+        console.error('Delete failed:', error.message);
+        alert('Error deleting item: ' + error.message);
+      }
     }
   }
-}
-  
-async onFileSelected(event: any) {
+
+  async onFileSelected(event: any) {
   const file = event.target.files[0];
-  console.log('Selected file:', file); // DEBUG: Check if this is a File object
-  
-  if (!file) {
-    alert("No file selected.");
-    return;
-  }
+  if (!file) return;
 
   const title = prompt('Enter a title:');
-  if (title) {
+  if (!title) return;
+
+  let exifData: any = null;
+
+  if (file.type.startsWith('image/')) {
     try {
-      this.isUploading = true;
-      await this.supabase.uploadImage(file, title);
-      this.loadImages();
-    } catch (err) {
-      console.error("Upload failed at component level:", err);
-    } finally {
-      this.isUploading = false;
+      const tags = await ExifReader.load(file);
+
+      // Helper to format raw aperture strings/numbers cleanly
+      const rawAperture = tags['FNumber']?.description || '';
+      const formattedAperture = rawAperture.replace(/^f\/?/i, '');
+
+      // Helper to round raw focal length floats
+      const rawFocal = parseFloat(tags['FocalLength']?.description || '');
+      const formattedFocal = !isNaN(rawFocal) ? `${rawFocal.toFixed(1)} mm` : '';
+
+      // Build draft metadata
+      const rawExif = {
+        camera: tags['Model']?.description || '',
+        lens: tags['LensModel']?.description || '',
+        aperture: formattedAperture ? `f/${formattedAperture}` : '',
+        shutterSpeed: tags['ExposureTime']?.description || '',
+        iso: tags['ISOSpeedRatings']?.description || '',
+        focalLength: formattedFocal
+      };
+
+      // Strip empty string values from object
+      const cleanedExif = Object.fromEntries(
+        Object.entries(rawExif).filter(([_, value]) => value !== '')
+      );
+
+      // Only assign if at least one EXIF property exists
+      if (Object.keys(cleanedExif).length > 0) {
+        exifData = cleanedExif;
+      }
+    } catch (e) {
+      console.warn('Could not read EXIF metadata:', e);
     }
   }
-}
-async downloadImage(imageUrl: string, title: string) {
+
   try {
-    // 1. Fetch the image data
-    const response = await fetch(imageUrl);
-    const blob = await response.blob();
+    this.isUploading = true;
+    // Guaranteed to pass either a populated object or null
+    await this.supabase.uploadImage(file, title, exifData);
+    this.loadImages();
+  } catch (err) {
+    console.error('Upload failed at component level:', err);
+    alert('Upload failed. Check storage permissions and bucket setup.');
+  } finally {
+    this.isUploading = false;
+  }
+}
+
+  async downloadImage(imageUrl: string, title: string) {
+    try {
+      const response = await fetch(imageUrl);
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${title || 'download'}.jpg`;
+      
+      document.body.appendChild(link);
+      link.click();
+      
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Download failed:', error);
+      alert('Could not download image.');
+    }
+  }
+
+  async checkUserStatus() {
+    const { data } = await this.supabase.auth.getSession();
+    this.isAdmin = !!data.session;
+  }
+
+  async handleLogin(email: string, pass: string) {
+    const { data, error } = await this.supabase.signIn(email, pass);
     
-    // 2. Create a temporary 'local' URL for the blob
-    const url = window.URL.createObjectURL(blob);
-    
-    // 3. Create a hidden link and click it to trigger the download
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${title || 'download'}.jpg`; // Name of the file
-    
-    document.body.appendChild(link);
-    link.click();
-    
-    // 4. Cleanup
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(url);
-  } catch (error) {
-    console.error('Download failed:', error);
-    alert('Could not download image. Check your internet connection.');
-  }
-}
-async checkUserStatus() {
-  const { data } = await this.supabase.auth.getSession();
-  this.isAdmin = !!data.session; // true if logged in, false if not
-}
-
-
-async handleLogin(email: string, pass: string) {
-  const { data, error } = await this.supabase.signIn(email, pass);
-  
-  if (error) {
-    alert("Login failed: " + error.message);
-  } else {
-    this.isAdmin = true; // This will show the FAB and Delete buttons!
-  }
-}
-photos = signal<any[]>([])
-
-videos= signal<any[]>([])
-
-  // 3. Define the selected photo for the lightbox
-  selectedPhoto = signal<any | null>(null);
-async handleLogout() {
-  await this.supabase.signOut();
-  this.isAdmin = false;
-  window.location.reload(); // Refresh to hide all admin tools
-}
-
-@HostListener('window:keydown.l', ['$event'])
-toggleLogin() {
-  this.isLoginVisible = true;
-}
-
-openLightbox(photo: any) {
-    this.selectedPhoto.set(photo);
+    if (error) {
+      alert('Login failed: ' + error.message);
+    } else {
+      this.isAdmin = true;
+      this.isLoginVisible = false;
+    }
   }
 
-  closeLightbox() {
-    this.selectedPhoto.set(null);
+  async handleLogout() {
+    await this.supabase.signOut();
+    this.isAdmin = false;
+    window.location.reload();
   }
 
-
-mobileSecretEntry() {
-  this.tapCount++;
-  if (this.tapCount >= 5) {
-    this.isLoginVisible = true;
-    this.tapCount = 0;
+  mobileSecretEntry() {
+    this.tapCount++;
+    if (this.tapCount >= 5) {
+      this.isLoginVisible = true;
+      this.tapCount = 0;
+    }
+    setTimeout(() => this.tapCount = 0, 2000);
   }
-  // Reset if you don't tap fast enough
-  setTimeout(() => this.tapCount = 0, 2000);
-}
 
-// Keep your existing 'L' logic for Desktop
-@HostListener('window:keydown', ['$event'])
-handleKeyPress(event: KeyboardEvent) {
-  if (event.key.toLowerCase() === 'l') {
-    this.isLoginVisible = !this.isLoginVisible;
+  @HostListener('window:keydown', ['$event'])
+  handleKeyPress(event: KeyboardEvent) {
+    if (event.key.toLowerCase() === 'l' && !this.isInputActive(event)) {
+      this.isLoginVisible = !this.isLoginVisible;
+    }
+    if (this.selectedPhoto()) {
+      if (event.key === 'Escape') this.closeLightbox();
+      if (event.key === 'ArrowRight') this.navigatePhoto(1);
+      if (event.key === 'ArrowLeft') this.navigatePhoto(-1);
+      return;
+    }
+  }
+
+  navigatePhoto(direction: number) {
+    const currentList = this.photos();
+    const currentPhoto = this.selectedPhoto();
+    if (!currentPhoto) return;
+
+    const currentIndex = currentList.findIndex(p => p.id === currentPhoto.id);
+    if (currentIndex === -1) return;
+
+    const nextIndex = (currentIndex + direction + currentList.length) % currentList.length;
+    this.selectedPhoto.set(currentList[nextIndex]);
+  }
+
+  private isInputActive(event: KeyboardEvent): boolean {
+    const target = event.target as HTMLElement;
+    return target.tagName === 'INPUT' || target.tagName === 'TEXTAREA';
   }
 }
-}
-
-

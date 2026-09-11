@@ -1,274 +1,19 @@
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 16px;
-  padding: 20px;
-}
-
-.image-card {
-  transition: transform 0.3s ease;
-  overflow: hidden;
-}
-
-.image-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-}
-
-.image-container {
-  height: 200px;
-  overflow: hidden;
-}
-
-.image-container img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* This makes all images same size without stretching */
-}
-
-.image-card {
-  position: relative; /* Crucial for absolute positioning */
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-.image-card img {
-  width: 100%;
-  display: block;
-  transition: transform 0.3s ease;
-}
-
-/* Dark gradient at the bottom so icons are visible on light images */
-.actions-overlay {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  left: 0;
-  padding: 15px;
-  background: linear-gradient(transparent, rgba(0,0,0,0.6));
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  opacity: 0; /* Hidden by default */
-  transition: opacity 0.3s ease;
-}
-
-.image-card:hover .actions-overlay {
-  opacity: 1; /* Show on hover */
-}
-
-.icon-btn {
-  background: white;
-  border: none;
-  border-radius: 50%;
-  width: 35px;
-  height: 35px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-  transition: transform 0.2s;
-}
-
-.icon-btn:hover {
-  transform: scale(1.1);
-}
-
-.delete:hover {
-  color: #ff4d4d; /* Red for trash */
-}
-
-.gallery-grid {
-  display: grid;
-  /* Adjust '250px' to whatever width you want your images to be */
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 20px;
-  padding: 20px;
-}
-
-.image-card {
-  position: relative;
-  width: 100%;
-  /* This forces the container to be a specific height */
-  height: 300px; 
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: #f0f0f0; /* Placeholder color while loading */
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-.image-card img {
-  width: 100%;
-  height: 100%;
-  /* THIS IS THE KEY: It crops the image to fill the box without stretching */
-  object-fit: cover; 
-  display: block;
-}
-
-.fab-container {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  z-index: 1000; /* Keeps it above the images */
-}
-
-.fab {
-  width: 60px;
-  height: 60px;
-  background-color: #3f51b5; /* Professional blue - match your header! */
-  color: white;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  transition: transform 0.2s, background-color 0.2s;
-}
-
-.fab:hover {
-  transform: scale(1.1);
-  background-color: #303f9f;
-}
-
-.fab:active {
-  transform: scale(0.95);
-}
-
-.login-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5); /* Dimmed background */
-  backdrop-filter: blur(4px); /* Blur the gallery behind it */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2000;
-}
-
-.login-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 16px;
-  width: 100%;
-  max-width: 350px;
-  text-align: center;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-}
-
-.login-input {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  box-sizing: border-box; /* Prevents input from overflowing */
-}
-
-.login-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.btn-primary {
-  flex: 1;
-  background: #3f51b5;
-  color: white;
-  border: none;
-  padding: 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.btn-cancel {
-  flex: 1;
-  background: #f5f5f5;
-  border: none;
-  padding: 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.tab-navigation {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin: 30px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 10px;
-}
-
-.tab-navigation button {
-  background: none;
-  border: none;
-  color: #888;
-  font-size: 1.1rem;
-  padding: 10px 20px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.tab-navigation button:hover {
-  color: #fff;
-}
-
-.tab-navigation button.active {
-  color: #fff;
-}
-
-/* The active underline glow */
-.tab-navigation button.active::after {
-  content: '';
-  position: absolute;
-  bottom: -11px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: #da291c; /* MUFC Red */
-  box-shadow: 0 0 10px #da291c;
-}
-
-/* Media Grid Layout */
-.media-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
-  animation: fadeIn 0.5s ease-in;
-}
-
-.video-card video {
-  width: 100%;
-  border-radius: 12px;
-  background: #000;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
+/* Container & Headers */
 .gallery-container {
   padding: 20px;
   max-width: 1400px;
   margin: 0 auto;
   min-height: 100vh;
-  
 }
 
 .gallery-header {
   text-align: center;
   margin-bottom: 40px;
+}
+
+.gallery-header h1 {
+  cursor: pointer;
+  user-select: none;
 }
 
 /* Tab Navigation Styling */
@@ -291,6 +36,9 @@
   border-radius: 30px;
   cursor: pointer;
   font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -306,22 +54,325 @@
   box-shadow: 0 0 20px rgba(218, 41, 28, 0.4);
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* Masonry Photo Grid Layout */
+.masonry-grid {
+  column-count: 3;
+  column-gap: 1.5rem;
+  padding: 10px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@media (max-width: 900px) {
+  .masonry-grid {
+    column-count: 2;
   }
 }
 
-/* Empty State Styling */
+@media (max-width: 600px) {
+  .masonry-grid {
+    column-count: 1;
+  }
+}
+
+.photo-card {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1a1a1a;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.photo-card img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  cursor: pointer;
+  filter: brightness(0.95);
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.photo-card:hover img {
+  filter: brightness(1.05);
+  transform: scale(1.03);
+}
+
+/* Photo Card Overlay & EXIF Badge */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  cursor: pointer;
+}
+
+.photo-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.exif-badge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.icon-btn {
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);
+}
+
+.icon-btn.delete:hover {
+  background: #ff4d4d;
+  color: white;
+}
+
+/* Video Grid Layout */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.video-card video {
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+  display: block;
+}
+
+.video-info {
+  padding: 10px 4px;
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+/* Fullscreen Lightbox Modal */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-content img {
+  max-height: 75vh;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.close-btn {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.close-btn:hover {
+  transform: scale(1.2);
+}
+
+.lightbox-details {
+  color: #fff;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.lightbox-details h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.2rem;
+}
+
+.lightbox-details p {
+  margin: 0 0 10px 0;
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+.exif-details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+  opacity: 0.85;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+.exif-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Floating Action Buttons (FAB) */
+.fab-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fab {
+  width: 56px;
+  height: 56px;
+  background-color: #3f51b5;
+  color: white;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.fab:hover {
+  transform: scale(1.08);
+  background-color: #303f9f;
+}
+
+.fab.logout-fab {
+  background-color: #e53935;
+}
+
+.fab.logout-fab:hover {
+  background-color: #c62828;
+}
+
+/* Admin Login Overlay */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.login-card {
+  background: #ffffff;
+  color: #333;
+  padding: 2rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.login-card h2 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.login-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-primary {
+  flex: 1;
+  background: #3f51b5;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  flex: 1;
+  background: #f5f5f5;
+  color: #333;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Empty State */
 .empty-state {
   text-align: center;
   padding: 100px 20px;
-  color: #444;
+  color: #666;
   grid-column: 1 / -1;
 }
 
@@ -331,64 +382,155 @@
   display: block;
 }
 
-.media-grid {
-  display: grid;
-  /* Reduced min-width to 220px to fit more images per row */
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
-  gap: 16px; /* Tighter gap */
-  padding: 10px;
+/* Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.media-card {
-  position: relative;
-  border-radius: 8px; /* Slightly smaller radius for a cleaner look */
-  overflow: hidden;
-  background: #1a1a1a;
-  aspect-ratio: 1 / 1; /* Makes them perfect squares like Instagram */
-  transition: all 0.3s ease;
+.lightbox-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.95) !important;
+  backdrop-filter: blur(12px);
+  z-index: 999999 !important; /* Force above app sidebar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 
-.media-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Crops the image to fill the square nicely */
-  display: block;
-  cursor: pointer;
-  filter: brightness(0.9);
-  transition: filter 0.3s ease, transform 0.5s ease;
+.lightbox-content {
+  position: relative; /* Acts as the anchor for absolute positioning */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 90vw;
+  max-height: 85vh;
+  padding-top: 10px;
 }
 
-.media-card:hover {
-  transform: scale(1.02);
-  z-index: 10;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-}
-
-.media-card:hover img {
-  filter: brightness(1.1);
-  transform: scale(1.1); /* Subtle zoom on hover */
-}
-
-/* Update your gallery.component.css */
-
-.media-toggle-group {
-  background: rgba(255, 255, 255, 0.05); /* Subtle grey background */
-  border-radius: 50px;
-  padding: 4px;
-  display: inline-flex;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.toggle-btn {
-  border-radius: 40px;
-  padding: 8px 24px;
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 5px;
+  background: rgba(30, 30, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fff;
-  transition: all 0.3s ease;
-  background: transparent;
-  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.toggle-btn.active {
-  background: #3f51b5; /* Use your Sidebar Blue here */
-  box-shadow: 0 4px 15px rgba(63, 81, 181, 0.4);
+.close-btn:hover {
+  background: #e53935;
+  transform: scale(1.1);
+}
+
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+/* Wrapper anchors the button strictly to the image frame */
+.lightbox-media-wrapper {
+  position: relative;
+  display: inline-block;
+  line-height: 0; /* Eliminates inline image gap */
+}
+
+.lightbox-media-wrapper img {
+  max-width: 90vw;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Close button positioned directly on the top-right corner of the image */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.close-btn:hover {
+  background: rgba(220, 38, 38, 0.9);
+  transform: scale(1.1);
+}
+
+.lightbox-details {
+  color: #fff;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* Positioning for Floating Arrows */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.nav-btn.prev {
+  left: 12px;
+}
+
+.nav-btn.next {
+  right: 12px;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.nav-btn i {
+  font-size: 16px;
 }

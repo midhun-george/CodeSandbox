@@ -1,4 +1,5 @@
-<div class="gallery-container">
+<div class="gallery-container" [class.modal-open]="selectedPhoto()">
+  <!-- Header & Navigation -->
   <header class="gallery-header">
     <h1 (click)="mobileSecretEntry()">My Creative <span class="highlight">Studio</span></h1>
     
@@ -15,81 +16,140 @@
       </button>
     </div>
   </header>
-  
-<div class="media-grid" *ngIf="activeTab() === 'photos'">
-  <div class="media-card" *ngFor="let photo of photos()"> 
-    <img [src]="photo.image_url" [alt]="photo.caption" (click)="openLightbox(photo)">
-  </div>
-</div>
 
-<div class="media-grid" *ngIf="activeTab() === 'videos'">
-  <div class="media-card" *ngFor="let video of videos()">
-    <video controls [src]="video.image_url"></video>
-  </div>
-</div>
+  <!-- Progress Bar for Uploads -->
+  <mat-progress-bar mode="indeterminate" *ngIf="isUploading"></mat-progress-bar>
 
-  <!-- 
-  <div class="media-grid" *ngIf="activeTab() === 'photos'">
-    <div class="media-card" *ngFor="let photo of photos">
-      <img [src]="photo.url" [alt]="photo.caption" (click)="openLightbox(photo)">
-    </div>
-  </div>
-
-  <div class="media-grid" *ngIf="activeTab() === 'videos'">
-    <div class="media-card video-card" *ngFor="let video of videos">
-      <video controls>
-        <source [src]="video.url" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-      <p class="video-caption">{{ video.caption }}</p>
-    </div>
-  </div>
-</div> -->
-<div class="login-overlay" *ngIf="!isAdmin && isLoginVisible">
-  <div class="login-card">
-    <h2>Admin Login</h2>
-    <p>Access management tools</p>
-    
-    <div class="input-group">
-      <input #email type="email" placeholder="Email" class="login-input">
-      <input #password type="password" placeholder="Password" class="login-input">
-    </div>
-
-    <div class="login-actions">
-      <button class="btn-cancel" (click)="isLoginVisible = false">Cancel</button>
-      <button class="btn-primary" (click)="handleLogin(email.value, password.value)">Sign In</button>
-    </div>
-  </div>
-</div>
-
-
-<button *ngIf="isAdmin" (click)="handleLogout()">Logout</button>
-<mat-progress-bar mode="indeterminate" *ngIf="isUploading"></mat-progress-bar>
-
-<div class="gallery-grid">
-  <div class="image-card" *ngFor="let img of images">
-    <img [src]="img.image_url" [alt]="img.title">
-
-    <div class="actions-overlay">
-      <button class="icon-btn download" (click)="downloadImage(img.image_url, img.title)">
-        <i class="fas fa-download"></i> </button>
+  <!-- Photos Grid with EXIF Overlay -->
+  <div class="media-grid masonry-grid" *ngIf="activeTab() === 'photos'">
+    <div class="media-card photo-card" *ngFor="let photo of photos()">
+      <img 
+        [src]="photo.image_url" 
+        [alt]="photo.alt_text || photo.caption || photo.title || 'Photograph'" 
+        (click)="openLightbox(photo)" 
+        loading="lazy">
       
-      <button class="icon-btn delete" *ngIf="isAdmin" (click)="deleteImage(img)">
-        <i class="fas fa-trash"></i>
-      </button>
+      <!-- Hover Overlay with EXIF Data -->
+      <div class="card-overlay" (click)="openLightbox(photo)">
+        <div class="exif-badge" *ngIf="photo.exif">
+          <span *ngIf="photo.exif.camera"><i class="fas fa-camera"></i> {{ photo.exif.camera }}</span>
+          <span *ngIf="photo.exif.focalLength"><i class="fas fa-dot-circle"></i> {{ photo.exif.focalLength }}</span>
+          <span *ngIf="photo.exif.aperture">f/{{ photo.exif.aperture }}</span>
+          <span *ngIf="photo.exif.iso">ISO {{ photo.exif.iso }}</span>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" (click)="$event.stopPropagation(); downloadImage(photo.image_url, photo.title)">
+            <i class="fas fa-download"></i>
+          </button>
+          <button class="icon-btn delete" *ngIf="isAdmin" (click)="$event.stopPropagation(); deleteImage(photo)">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
-</div>
-<input type="file" #fileInput (change)="onFileSelected($event)" style="display: none">
 
-<div class="fab-container" *ngIf="isAdmin">
-  <input type="file" #fileInput (change)="onFileSelected($event)" hidden>
-  <button class="fab" (click)="fileInput.click()">
-    <i class="fas fa-plus"></i>
-  </button>
+  <!-- Videos Grid -->
+  <div class="media-grid video-grid" *ngIf="activeTab() === 'videos'">
+    <div class="media-card video-card" *ngFor="let video of videos()">
+      <video controls [src]="video.image_url"></video>
+      <div class="video-info" *ngIf="video.caption">
+        <p>{{ video.caption }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox Modal (Rendered via CDK Overlay to body) -->
+  <ng-template #lightboxTemplate>
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      
+      <div class="lightbox-media-wrapper">
+        <button class="close-btn" (click)="closeLightbox()" title="Close">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <!-- Floating Side Navigation Arrows -->
+        <button class="nav-btn prev" (click)="$event.stopPropagation(); navigatePhoto(-1)" title="Previous photo">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="nav-btn next" (click)="$event.stopPropagation(); navigatePhoto(1)" title="Next photo">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <img 
+          [src]="selectedPhoto()?.image_url" 
+          [alt]="selectedPhoto()?.alt_text || selectedPhoto()?.caption || 'Selected Photograph'">
+      </div>
+
+      <!-- Details Footer -->
+      <div class="lightbox-details">
+        <h3>{{ selectedPhoto()?.title || 'Untitled Photograph' }}</h3>
+        
+        <!-- AI Caption / Skeleton -->
+        <p class="caption-text" *ngIf="selectedPhoto()?.caption">
+          {{ selectedPhoto()?.caption }}
+        </p>
+        <p class="caption-text skeleton-text" *ngIf="!selectedPhoto()?.caption">
+          Generating AI caption...
+        </p>
+        
+        <!-- AI Tags List / Skeleton -->
+        <div class="tags-container">
+          <!-- FIXED: Changed *if to *ngIf -->
+          <ng-container *ngIf="selectedPhoto()?.tags && selectedPhoto()?.tags.length > 0">
+            <span class="tag-chip" *ngFor="let tag of selectedPhoto()?.tags">
+              #{{ tag }}
+            </span>
+          </ng-container>
+          <span class="tag-chip skeleton-chip" *ngIf="!selectedPhoto()?.tags || selectedPhoto()?.tags.length === 0">
+            <i class="fas fa-magic"></i> Analyzing image...
+          </span>
+        </div>
+
+        <!-- EXIF Metadata -->
+        <div class="exif-details">
+          <div class="exif-item">
+            <i class="fas fa-camera"></i> 
+            {{ selectedPhoto()?.exif?.camera || 'Mobile Capture' }}
+          </div>
+          <div class="exif-item" *ngIf="selectedPhoto()?.exif?.aperture">
+            f/{{ selectedPhoto()?.exif?.aperture }}
+          </div>
+          <div class="exif-item" *ngIf="selectedPhoto()?.exif?.iso">
+            ISO {{ selectedPhoto()?.exif?.iso }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </ng-template>
+
+  <!-- Admin Login Overlay -->
+  <div class="login-overlay" *ngIf="!isAdmin && isLoginVisible">
+    <div class="login-card">
+      <h2>Admin Login</h2>
+      <p>Access management tools</p>
+      
+      <div class="input-group">
+        <input #email type="email" placeholder="Email" class="login-input">
+        <input #password type="password" placeholder="Password" class="login-input">
+      </div>
+
+      <div class="login-actions">
+        <button class="btn-cancel" (click)="isLoginVisible = false">Cancel</button>
+        <button class="btn-primary" (click)="handleLogin(email.value, password.value)">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Controls Floating Action Button -->
+  <div class="fab-container" *ngIf="isAdmin">
+    <input type="file" #fileInput (change)="onFileSelected($event)" hidden accept="image/*,video/*">
+    <button class="fab" (click)="fileInput.click()" title="Upload Media">
+      <i class="fas fa-plus"></i>
+    </button>
+    <button class="fab logout-fab" (click)="handleLogout()" title="Logout">
+      <i class="fas fa-sign-out-alt"></i>
+    </button>
+  </div>
 </div>
-<!-- <div class="admin-controls" *ngIf="isAdmin">
-  <button mat-fab color="primary" (click)="openUploadDialog()">
-    <mat-icon>upload</mat-icon>
-  </button>
-</div> -->

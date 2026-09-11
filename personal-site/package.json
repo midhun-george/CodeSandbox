@@ -24,6 +24,7 @@
     "@supabase/supabase-js": "^2.90.1",
     "@types/three": "^0.185.4",
     "buffer": "^6.0.3",
+    "exifreader": "^4.45.0",
     "firebase": "^12.8.0",
     "marked": "^4.3.0",
     "ngx-markdown": "^16.0.0",
