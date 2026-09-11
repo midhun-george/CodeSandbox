@@ -1,0 +1,90 @@
+<div class="guestbook-container">
+  <!-- Header Section -->
+  <header class="page-header">
+    <h2>Guestbook</h2>
+    <p class="subtitle">Leave a note, share feedback, or just say hi!</p>
+  </header>
+
+  <!-- Submission Card -->
+  <div class="guestbook-card form-section">
+    <h3 class="card-title">Sign the Guestbook</h3>
+
+    <!-- Emoji Selector -->
+    <div class="avatar-group">
+      <span class="avatar-label">Choose your avatar:</span>
+      <div class="emoji-picker">
+        <button
+          *ngFor="let emoji of availableEmojis"
+          type="button"
+          class="emoji-btn"
+          [class.active]="selectedEmoji === emoji"
+          (click)="selectedEmoji = emoji"
+        >
+          {{ emoji }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Inputs -->
+    <div class="field-wrap">
+      <input
+        type="text"
+        [(ngModel)]="authorName"
+        placeholder="Your name or nickname"
+        maxlength="30"
+        class="custom-input"
+      />
+    </div>
+
+    <div class="field-wrap">
+      <textarea
+        [(ngModel)]="messageText"
+        rows="3"
+        placeholder="Your message..."
+        maxlength="280"
+        class="custom-textarea"
+      ></textarea>
+    </div>
+
+    <!-- Footer Action -->
+    <div class="card-action-row">
+      <span class="char-indicator">{{ 280 - messageText.length }} chars left</span>
+      <button
+        class="submit-button"
+        (click)="submitMessage()"
+        [disabled]="!authorName.trim() || !messageText.trim() || isSubmitting"
+      >
+        <mat-icon>send</mat-icon>
+        <span>{{ isSubmitting ? 'Signing...' : 'Sign' }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Messages Feed -->
+  <div class="messages-section">
+    <div *ngIf="entries.length > 0; else emptyFeed" class="entries-grid">
+      <div class="entry-item" *ngFor="let entry of entries">
+        <div class="avatar-badge">{{ entry.avatar || '👋' }}</div>
+
+        <div class="entry-body">
+          <div class="entry-header">
+            <span class="author-name">{{ entry.name }}</span>
+            <span class="entry-date">{{ entry.created_at | date:'mediumDate' }}</span>
+          </div>
+          <p class="entry-text">{{ entry.message }}</p>
+        </div>
+
+        <button *ngIf="isLoggedIn" class="delete-icon-btn" (click)="deleteEntry(entry.id)" title="Delete message">
+          <mat-icon>delete_outline</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <ng-template #emptyFeed>
+      <div class="empty-placeholder">
+        <mat-icon class="empty-icon">chat_bubble_outline</mat-icon>
+        <p>No messages yet. Be the first to leave one!</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

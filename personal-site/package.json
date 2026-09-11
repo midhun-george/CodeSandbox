@@ -22,6 +22,7 @@
     "@angular/platform-browser-dynamic": "^16.1.0",
     "@angular/router": "^16.1.0",
     "@supabase/supabase-js": "^2.90.1",
+    "@types/three": "^0.185.4",
     "buffer": "^6.0.3",
     "firebase": "^12.8.0",
     "marked": "^4.3.0",

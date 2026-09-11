@@ -13,7 +13,7 @@
       <mat-icon>{{ themeService.isDark ? 'light_mode' : 'dark_mode' }}</mat-icon>
     </button>
   </mat-toolbar>
-<!-- <app-rubiks-cube/> -->
+
   <mat-sidenav-container class="sidenav-container" autosize>
     <mat-sidenav #sidenav 
                  [mode]="isMobile ? 'over' : 'side'" 
@@ -53,7 +53,14 @@
           <mat-icon matListItemIcon>description</mat-icon>
           <span matListItemTitle *ngIf="!isCollapsed || isMobile">Blog</span>
         </a>
-
+<a mat-list-item routerLink="/guestbook" routerLinkActive="active-link" (click)="handleMenuClick()">
+    <mat-icon matListItemIcon>rate_review</mat-icon>
+    <span matListItemTitle *ngIf="!isCollapsed || isMobile">Guestbook</span>
+  </a>
+        <a mat-list-item routerLink="/cube" routerLinkActive="active-link" (click)="handleMenuClick()">
+          <mat-icon matListItemIcon>view_in_ar</mat-icon>
+          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Cube Lab</span>
+        </a>
         <div [class.match-live-mode]="isMatchLive$ | async">
           <a routerLink="/inbox" *ngIf="isAdmin" class="nav-item">
             <i class="fas fa-inbox"></i> Inbox

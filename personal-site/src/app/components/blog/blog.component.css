@@ -220,3 +220,59 @@ quill-editor {
   border-bottom-right-radius: 6px;
   min-height: 300px;
 }
+
+.post-card {
+  position: relative; /* Needed to anchor the absolute delete button */
+}
+
+.delete-post-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(239, 68, 68, 0.9); /* Danger red */
+  color: #ffffff;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.delete-post-btn:hover {
+  background: #dc2626;
+  transform: scale(1.08);
+}
+
+.delete-post-btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+
+/* Button uses theme variables */
+.add-post-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--btn-primary-bg, #3b82f6);
+  color: var(--btn-primary-text, #ffffff);
+  border: 1px solid var(--btn-primary-border, transparent);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-post-btn:hover {
+  background: var(--btn-primary-hover-bg, #2563eb);
+  transform: translateY(-1px);
+}

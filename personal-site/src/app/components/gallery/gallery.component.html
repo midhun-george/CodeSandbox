@@ -15,6 +15,7 @@
       </button>
     </div>
   </header>
+  
 <div class="media-grid" *ngIf="activeTab() === 'photos'">
   <div class="media-card" *ngFor="let photo of photos()"> 
     <img [src]="photo.image_url" [alt]="photo.caption" (click)="openLightbox(photo)">

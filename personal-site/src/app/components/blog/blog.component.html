@@ -50,6 +50,15 @@
 
   <div class="post-grid">
     <article *ngFor="let post of posts" class="post-card">
+      <!-- Delete Action Button (Visible only to Admin) -->
+      <button 
+        *ngIf="isLoggedIn" 
+        class="delete-post-btn" 
+        (click)="deletePost(post.id, $event)" 
+        title="Delete Post"
+      >
+        <mat-icon>delete_outline</mat-icon>
+      </button>
       <img [src]="post.thumbnail_url" class="post-thumb">
       <div class="post-content">
         <span class="post-date">{{ post.created_at | date }}</span>

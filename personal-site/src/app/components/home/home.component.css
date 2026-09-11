@@ -1,1108 +1,540 @@
-.home-container {
-  padding: 40px 20px;
-  max-width: 1200px;
-  margin: 0 auto;
+:host {
+  display: block;
+  width: 100%;
 }
 
+.home-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 36px 20px 80px;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
 .hero-section {
   text-align: center;
-  padding: 80px 0;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  border-radius: 20px;
-  margin-bottom: 40px;
+  margin-bottom: 44px;
 }
 
-.highlight {
-  color: #3f51b5; /* Primary Material Color */
-  font-weight: bold;
-}
-
-.cta-buttons {
-  margin-top: 30px;
-  display: flex;
-  gap: 15px;
-  justify-content: center;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-}
-
-.stat-card {
-  text-align: center;
-  padding: 30px;
-  transition: transform 0.3s ease;
-}
-
-.stat-card:hover {
-  transform: translateY(-10px);
-}
-
-.stat-card mat-icon {
-  font-size: 48px;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 15px;
-}
-
-/* Container for the whole section */
-.recent-activity {
-  margin-top: 60px;
-  padding: 0 10px;
-}
-
-/* Grid layout for the cards */
-.activity-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  margin-top: 20px;
-}
-
-/* Card Styling */
-.activity-card {
-  border-radius: 12px;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-  border: 1px solid #eeeeee;
-}
-
-.activity-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1) !important;
-}
-
-/* The circular icon area */
-.activity-icon {
-  background-color: #e8eaf6; /* Light indigo */
-  color: #3f51b5;
-  display: flex;
+.status-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+  background: rgba(59, 130, 246, 0.08);
+  color: #2563eb;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #10b981;
   border-radius: 50%;
 }
 
-.activity-icon mat-icon {
-  font-size: 24px;
+.status-dot.live-pulse {
+  animation: pulse-ring 2s infinite ease-in-out;
 }
 
-/* Spacing for card text */
-mat-card-content {
-  padding-top: 16px;
-  color: #666;
-  line-height: 1.5;
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.8; }
 }
 
-.skills-grid {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 20px;
+.hero-title {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+  letter-spacing: -0.02em;
+  margin: 0 0 14px 0;
 }
 
-.skill-tag {
-  background: var(--primary-light);
-  color: white;
-  padding: 8px 15px;
-  border-radius: 20px;
-  font-size: 0.9rem;
-}
-
-.preview-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin: 30px 0;
-}
-
-.preview-card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 12px;
-  transition: transform 0.3s;
-}
-
-.preview-card:hover img {
-  transform: scale(1.05);
-}
-
-.home-container {
-  padding: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.hero-section {
-  padding: 80px 20px;
-  text-align: center;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  border-radius: 20px;
-  margin-bottom: 40px;
-}
-
-.highlight {
-  color: #3f51b5;
-}
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-  margin-bottom: 60px;
-}
-
-.feature-card {
-  padding: 30px;
-  background: white;
-  border-radius: 15px;
-  text-align: center;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-}
-
-.preview-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 20px;
-}
-
-.img-wrapper {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  height: 250px;
-}
-
-.img-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s;
-}
-
-.img-wrapper:hover img {
-  transform: scale(1.1);
-}
-
-.admin-panel {
-  margin-top: 80px;
-  border-top: 1px solid #eee;
-  padding-top: 40px;
-}
-
-.hero-section {
-  padding: 100px 20px;
-  text-align: center;
-  /* Soft blue to purple gradient */
-  background: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
-  border-radius: 24px;
-  margin: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-}
-
-.highlight {
-  background: linear-gradient(to right, #3f51b5, #2196f3);
+.highlight-text {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-weight: 800;
 }
 
-.feature-card {
-  padding: 40px 30px;
-  background: #ffffff;
-  border-radius: 18px;
-  text-align: center;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  border: 1px solid rgba(0,0,0,0.03);
+.hero-subtitle {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-secondary, #64748b);
+  max-width: 580px;
+  margin: 0 auto 28px;
 }
 
-.feature-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-  border-color: #3f51b5;
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.feature-card i {
-  font-size: 2.5rem;
-  color: #3f51b5;
-  margin-bottom: 20px;
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.admin-card {
-  background: #1a1c23;
+.btn-primary {
+  background: #2563eb;
   color: #ffffff;
-  padding: 30px;
-  border-radius: 20px;
-  margin-top: 50px;
-  border-left: 5px solid #3f51b5;
+  border: 1px solid #2563eb;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
 }
 
-.stat-value {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #4caf50; /* Green for growth/visits */
-  display: block;
+.btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
 }
 
-.stat-label {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #9e9e9e;
+.btn-secondary {
+  background: var(--card-bg, #ffffff);
+  color: var(--text-primary, #1e293b);
+  border: 1px solid var(--border-color, #cbd5e1);
 }
 
-.cta-section {
-  text-align: center;
-  padding: 60px 20px;
-  
-  border-radius: 15px;
-  margin-top: 40px;
+.btn-secondary:hover {
+  background: var(--bg-hover, #f8fafc);
+  transform: translateY(-2px);
 }
 
-.cta-section h2 {
-  margin-bottom: 15px;
-  color: #333;
+.btn-primary mat-icon,
+.btn-secondary mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
 }
 
-
-/* Update these in home.component.css */
-.hero-section {
-  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
-  border: 1px solid #eee;
-  padding: 60px 20px;
-}
-
-.highlight {
-  color: #da291c; /* Manchester United Red / Personal Touch */
-}
-
-.interests-grid {
+/* ==========================================================================
+   Bento Grid
+   ========================================================================== */
+.bento-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 25px;
-  margin-top: 40px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 48px;
 }
 
-.interest-card {
-  
-  padding: 25px;
-  border-radius: 20px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-  text-align: center;
-}
-
-.interest-card i {
-  color: #da291c;
-  font-size: 2rem;
-  margin-bottom: 10px;
-}
-
-.admin-only {
-  text-align: center;
-  margin-top: 50px;
-  font-size: 0.8rem;
-  color: #aaa;
-}
-
-
-/* home.component.css */
-
-.now-container {
-  
-  margin: 0px auto 20px; /* Pulls it slightly up into the Hero area */
-  padding: 0 20px;
-  position: relative;
-  z-index: 10;
-}
-
-.now-card {
-  background: #ffffff;
-  border: 1px solid #eaeaea;
-  border-radius: 16px;
-  padding: 25px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-}
-
-.now-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-
-/* Pulsing green dot to show it's "Live" */
-.status-dot {
-  height: 10px;
-  width: 10px;
-  background-color: #4caf50;
-  border-radius: 50%;
-  display: inline-block;
-  box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
-}
-
-.now-list {
-  list-style: none;
-  padding: 0;
-}
-
-.now-list li {
-  padding: 8px 0;
-  color: #444;
-  font-size: 1.05rem;
-  border-bottom: 1px dashed #eee;
-}
-
-.now-list li:last-child {
-  border-bottom: none;
-}
-
-.now-footer {
-  margin-top: 15px;
-  font-size: 0.8rem;
-  color: #999;
-  font-style: italic;
-}
-.football-fan:hover h3::after {
-  content: ' 🔴';
-  animation: blink 1s infinite;
-}
-
-@keyframes blink {
-  0% { opacity: 1; }
-  50% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-.score-card-fixed {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 220px;
-  background: #ffffff;
-  border: 1px solid #da291c; /* United Red */
-  border-radius: 12px;
-  padding: 15px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-  z-index: 1000; /* Keeps it above everything else */
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  animation: slideIn 0.5s ease-out;
-}
-
-.score-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  font-weight: bold;
-  color: #da291c;
-  margin-bottom: 8px;
-  text-transform: uppercase;
-}
-
-@keyframes slideIn {
-  from { transform: translateX(100px); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
-}
-
-/* Hide on very small screens to avoid covering content */
-@media (max-width: 600px) {
-  .score-card-fixed {
-    display: none;
-  }
-}
-
-.mufc-score-widget {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 280px;
-  background: white;
-  border-radius: 12px;
-  border: 1px solid #da291c;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-  z-index: 1000;
-  overflow: hidden;
-  font-family: 'Segoe UI', sans-serif;
-}
-
-.widget-label {
-  background: #da291c;
-  color: white;
-  padding: 8px 12px;
-  font-size: 0.75rem;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.widget-label i {
-  font-size: 0.6rem;
-  animation: blink 1.5s infinite;
-}
-
-.ggmu-footer {
-  text-align: center;
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 5px;
-  color: #da291c;
-  background: #f9f9f9;
-}
-
-@keyframes blink {
-  0% { opacity: 1; }
-  50% { opacity: 0.3; }
-  100% { opacity: 1; }
-}
-
-/* Hide on mobile so it doesn't block the screen */
 @media (max-width: 768px) {
-  .mufc-score-widget {
-    display: none;
+  .bento-grid {
+    grid-template-columns: 1fr;
   }
 }
 
-.mufc-score-card {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  width: 260px;
-  background: #121212;
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-  border: 1px solid #2a2a2a;
-  color: white;
-  z-index: 1000;
-  font-family: 'Inter', sans-serif;
-}
-
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 15px;
-}
-
-.tag {
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #888;
-}
-
-.live-dot {
-  height: 8px;
-  width: 8px;
-  background: #da291c;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #da291c;
-}
-/* In your component CSS */
-.match-card {
-  border-left: 5px solid var(--primary-indigo); /* Indigo border */
-  background: #ffffff;
-  border-radius: 8px;
-  padding: 15px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-}
-
-.match-score {
-  color: var(--accent-pink); /* Pink for the score */
-  font-weight: bold;
-  font-size: 1.2rem;
-}
-.mufc-corner-card {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 220px;
-  background: transparent;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(218, 41, 28, 0.4);
-  border-radius: 16px;
-  padding: 15px;
-  color: white;
-  z-index: 9999;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-}
-
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.live-indicator {
-  width: 6px;
-  height: 6px;
-  background: #da291c;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #da291c;
-}
-
-.label {
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #aaa;
-}
-
-.match-content {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.score-pill {
-  background: #da291c;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-weight: 900;
-  font-size: 1.1rem;
-}
-
-.team-name {
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.card-footer {
-  text-align: center;
-  font-size: 0.65rem;
-  color: #777;
-  border-top: 1px solid rgba(255,255,255,0.05);
-  padding-top: 8px;
-}
-
-/* Special state for when a match is live */
-.live-mode {
-  border: 1px solid #da291c !important;
-  background: rgba(218, 41, 28, 0.1) !important; /* Slight red tint */
-  box-shadow: 0 0 20px rgba(218, 41, 28, 0.4);
-  animation: subtleGlow 3s infinite;
-}
-
-.live-badge {
-  background: #da291c;
-  color: white;
-  font-size: 0.5rem;
-  padding: 2px 5px;
-  border-radius: 4px;
-  font-weight: 900;
-  margin-left: auto;
-}
-
-.pulsing {
-  animation: pulseRed 1.5s infinite;
-}
-
-@keyframes pulseRed {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 41, 28, 0.7); }
-  70% { transform: scale(1.2); box-shadow: 0 0 0 10px rgba(218, 41, 28, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 41, 28, 0); }
-}
-
-@keyframes subtleGlow {
-  0%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-  50% { box-shadow: 0 10px 40px rgba(218, 41, 28, 0.3); }
-}
-
-/* Darken the background more when live to ensure white text pops */
-.live-mode {
-  border: 1px solid #da291c !important;
-  background: rgba(10, 10, 10, 0.9) !important; /* Much darker background */
-  box-shadow: 0 0 20px rgba(218, 41, 28, 0.4);
-  animation: subtleGlow 3s infinite;
-}
-
-/* Add a shadow to all white text inside the live card */
-.live-mode .team-name, 
-.live-mode .card-footer,
-.live-mode .score-pill {
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
-  color: #ffffff !important;
-}
-
-/* Make the TLA (Team Name) bolder and slightly larger for readability */
-.team-name {
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-}
-
-/* Ensure the 'Match Live' label is bright enough */
-.live-mode .label {
-  color: #ff4d4d; /* Brighter red-pink for better contrast on black */
-  font-weight: 900;
-}
-
-.support-widget {
+.bento-card {
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-top: 15px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255,255,255,0.1);
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.cheer-btn {
-  background: #da291c;
-  border: none;
-  border-radius: 50px;
-  padding: 6px 16px;
-  color: white;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: transform 0.1s ease, background 0.3s ease;
-  box-shadow: 0 4px 15px rgba(218, 41, 28, 0.3);
+.bento-card:hover {
+  transform: translateY(-3px);
+  border-color: #93c5fd;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
 }
 
-.cheer-btn:active {
-  transform: scale(0.92); /* The "Click" feel */
-  background: #b11f15;
-}
-
-.icon {
-  font-size: 1.1rem;
-}
-
-.count {
-  font-weight: 800;
-  font-family: monospace;
-}
-
-.rank-tag {
-  font-size: 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #888;
-  font-weight: 700;
-}
-
-/* Add this animation */
-@keyframes shake {
-  0% { transform: rotate(0deg); }
-  25% { transform: rotate(-10deg); }
-  50% { transform: rotate(10deg); }
-  75% { transform: rotate(-5deg); }
-  100% { transform: rotate(0deg); }
-}
-
-/* Apply it when the button is clicked */
-.cheer-btn:active .icon {
-  display: inline-block;
-  animation: shake 0.2s ease-in-out;
-}
-
-/* Cinematic Ken Burns Effect for Lightbox */
-.lightbox-content img {
-  max-width: 90vw;
-  max-height: 80vh;
-  box-shadow: 0 0 80px rgba(0,0,0,1);
-  animation: kenBurns 20s ease-out forwards;
-}
-
-@keyframes kenBurns {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.1); }
-}
-
-.filmstrip {
-  display: flex;
-  gap: 15px;
-  overflow-x: auto;
-  padding: 20px 0;
-  scrollbar-width: none; /* Hide scrollbar for clean look */
-}
-
-.filmstrip::-webkit-scrollbar { display: none; }
-
-.teaser-card {
-  flex: 0 0 200px;
-  height: 280px;
-  border-radius: 12px;
-  overflow: hidden;
-  cursor: pointer;
-  border: 1px solid #333;
-}
-
-.see-more {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #1a1a1a;
-  color: #888;
-  font-weight: 700;
-  border: 2px dashed #333;
-}
-
-/* Container for the photography preview */
-.photo-teaser {
-  margin: 40px 0;
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.03); /* Subtle dark contrast */
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.teaser-header {
+.card-top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
-.teaser-header h3 {
-  font-family: 'Inter', sans-serif;
-  letter-spacing: -0.5px;
-  font-weight: 600;
-  color: #fff;
-}
-
-.view-all {
-  font-size: 0.85rem;
-  color: #888;
-  text-decoration: none;
-  transition: color 0.3s ease;
-  border-bottom: 1px solid transparent;
-}
-
-.view-all:hover {
-  color: #fff;
-  border-bottom: 1px solid #fff;
-}
-
-/* The Filmstrip Horizontal Scroll */
-.filmstrip {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  padding-bottom: 10px;
-  scrollbar-width: none; /* Hide scrollbar for Firefox */
-}
-
-.filmstrip::-webkit-scrollbar {
-  display: none; /* Hide scrollbar for Chrome/Safari */
-}
-
-/* Individual Photo Cards */
-.teaser-card {
-  flex: 0 0 240px; /* Fixed width for the studio look */
-  height: 320px;
-  border-radius: 12px;
-  overflow: hidden;
-  position: relative;
-  cursor: pointer;
-  background: #111;
-  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-
-.teaser-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(20%) brightness(0.9);
-  transition: all 0.5s ease;
-}
-
-.teaser-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
-}
-
-.teaser-card:hover img {
-  filter: grayscale(0%) brightness(1.1);
-  transform: scale(1.05);
-}
-
-/* Full-screen darkened background */
-.lightbox {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.9);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999; /* Ensure it's above everything */
-  backdrop-filter: blur(12px); /* Modern frosted glass effect */
-  animation: fadeIn 0.3s ease-out;
-}
-
-/* Container for the image and caption */
-.lightbox-content {
-  position: relative;
-  max-width: 90%;
-  max-height: 90%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: zoomIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-
-.lightbox-content img {
-  max-width: 100%;
-  max-height: 80vh;
-  object-fit: contain;
-  border-radius: 4px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Elegant serif caption */
-.caption {
-  color: #f0f0f0;
-  margin-top: 1.5rem;
-  font-family: 'Playfair Display', serif; /* Or any elegant font you have */
-  font-size: 1.2rem;
-  letter-spacing: 0.5px;
-  text-align: center;
-}
-
-/* Minimalist close button */
-.close-btn {
-  position: absolute;
-  top: -50px;
-  right: 0;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 2.5rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.close-btn:hover {
-  transform: scale(1.2);
-  color: #da291c; /* MUFC Red accent */
-}
-
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes zoomIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@media (max-width: 768px) {
-  .close-btn {
-    top: 10px;
-    right: 20px;
-    font-size: 2rem;
-    background: rgba(0,0,0,0.5);
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-.admin-panel {
-  margin: 2rem 0;
-  padding: 1.5rem;
-  background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
-  border: 1px solid #da291c; /* MUFC Red to signal admin status */
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(218, 41, 28, 0.1);
-}
-
-.admin-header {
+.badge-title {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 1.5rem;
-  color: #da291c;
+  gap: 8px;
 }
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 20px;
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column;
-}
-
-.stat-label {
-  font-size: 0.8rem;
-  color: #888;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.stat-value {
-  font-size: 1.8rem;
+.badge-title h3 {
+  font-size: 16px;
   font-weight: 700;
-  color: #fff;
-}
-.team {
-    color: #773030;
+  color: var(--text-primary, #0f172a);
+  margin: 0;
 }
 
-
-/* --- Mobile Responsive Fixes (Max Width 768px) --- */
-@media (max-width: 768px) {
-  
-  /* 1. Hero Section - Stack buttons and reduce padding */
-  .hero-section {
-    padding: 60px 15px;
-    margin: 10px;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-direction: column; /* Stack buttons vertically */
-    gap: 12px;
-  }
-
-  .btn-primary, .btn-outline {
-    width: 100%; /* Full width buttons for easy tapping */
-    padding: 15px;
-  }
-
-  /* 2. Filmstrip - Allow peek-over for better UX */
-  .teaser-card {
-    flex: 0 0 80%; /* Show 80% of one card so user knows they can scroll */
-    height: 280px;
-  }
-
-  /* 3. Interests Grid - Move to 1 column */
-  .interests-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  /* 4. The MUFC Match Card - Move it from Fixed to Relative */
-  /* This prevents it from floating over the text on small screens */
-  .mufc-corner-card {
-    position: relative; 
-    bottom: 0;
-    right: 0;
-    width: 100%; /* Span full width */
-    margin: 20px 0;
-    box-shadow: none;
-    border: 1px solid rgba(218, 41, 28, 0.2);
-  }
-
-  /* 5. Lightbox - Make images fit better */
-  .lightbox-content img {
-    max-width: 95vw;
-    max-height: 70vh;
-  }
-
-  .caption {
-    font-size: 1rem;
-    padding: 0 10px;
-  }
-
-  .close-btn {
-    top: 20px;
-    right: 20px;
-    background: rgba(0, 0, 0, 0.6);
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .btn-outline{
-    margin-left:0;
-  }
-  .now-list li{
-    font-size: 12px !important;
-  }
-}
-
-/* Update your home.component.css or global styles.css */
-.dark-theme .hero-section,
-.dark-theme .now-card,
-.dark-theme .feature-card,
-.dark-theme .interest-card,
-.dark-theme .cta-section {
-  background: #1e1e1e !important; /* Dark surface color */
-  border: 1px solid #333 !important;
-  color: #f0f0f0 !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
-}
-
-/* Fix light text in dark mode for hero titles and descriptions */
-.dark-theme h1, 
-.dark-theme h2, 
-.dark-theme h3, 
-.dark-theme p,
-.dark-theme .now-list li,
-.dark-theme .cta-section,
-.dark-theme .stat-label {
-  color: #ffffff !important;
-}
-
-.dark-theme .now-footer,
-.dark-theme .stat-value {
-  color: #aaaaaa !important;
-}
-
-
-.card-footer-actions {
-  margin-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 10px;
+/* Currently / Activity Card */
+.activity-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.view-fixtures-btn {
-  background: transparent;
-  border: 1px solid rgba(218, 41, 28, 0.4);
-  color: #fff;
-  font-size: 0.65rem;
+.activity-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-secondary, #475569);
+  line-height: 1.4;
+}
+
+.activity-emoji {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.timestamp-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  background: var(--bg-hover, #f1f5f9);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+/* MUFC Match Widget */
+.mufc-card.live-mode {
+  border-color: #ef4444;
+}
+
+.mufc-tag {
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1px;
-  padding: 6px 12px;
-  border-radius: 4px;
+  letter-spacing: 0.05em;
+  color: #dc2626;
+}
+
+.mufc-dot {
+  width: 7px;
+  height: 7px;
+  background: #dc2626;
+  border-radius: 50%;
+}
+
+.cheer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(220, 38, 38, 0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: #dc2626;
+  transition: transform 0.15s ease;
+}
+
+.cheer-badge:active {
+  transform: scale(1.15);
+}
+
+.scoreboard-row {
   display: flex;
   align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px 0;
 }
 
-.view-fixtures-btn mat-icon {
+.team-code {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+}
+
+.score-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  font-weight: 800;
+  background: var(--bg-hover, #f8fafc);
+  border: 1px solid var(--border-color, #e2e8f0);
+  padding: 6px 18px;
+  border-radius: 10px;
+  color: var(--text-primary, #0f172a);
+}
+
+.mufc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+  border-top: 1px solid var(--border-color, #f1f5f9);
+  padding-top: 10px;
+  margin-top: 6px;
+}
+
+.btn-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-text-link mat-icon {
   font-size: 14px;
   width: 14px;
   height: 14px;
 }
 
-.view-fixtures-btn:hover {
-  background: rgba(218, 41, 28, 0.2);
-  border-color: #da291c;
-  transform: translateY(-2px);
+/* Spotify Card */
+.spotify-icon {
+  color: #1db954;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.spotify-inner {
+  padding-top: 4px;
+}
+
+/* Tools Card */
+.tools-card {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.tool-icon {
+  color: #2563eb;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.tool-desc {
+  font-size: 14px;
+  color: var(--text-secondary, #64748b);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.card-arrow {
+  color: #94a3b8;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.tools-card:hover .card-arrow {
+  transform: translateX(4px);
+  color: #2563eb;
+}
+
+/* ==========================================================================
+   Photo Section
+   ========================================================================== */
+.photo-section {
+  margin-bottom: 48px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+  margin: 0 0 4px 0;
+}
+
+.section-header .subtitle {
+  font-size: 14px;
+  color: var(--text-secondary, #64748b);
+  margin: 0;
+}
+
+.view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.view-all-link:hover {
+  transform: translateX(2px);
+}
+
+.view-all-link mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.filmstrip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.photo-thumb-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-hover, #f1f5f9);
+  border: 1px solid var(--border-color, #e2e8f0);
+}
+
+.photo-thumb-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.photo-thumb-card:hover img {
+  transform: scale(1.05);
+}
+
+.photo-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  color: #ffffff;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.photo-thumb-card:hover .photo-overlay {
+  opacity: 1;
+}
+
+.photo-overlay p {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 36px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.lightbox-body {
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-body img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  color: #e2e8f0;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+/* Admin Metric Pill */
+.admin-panel {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+}
+
+.admin-pill mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: #2563eb;
+}
+
+
+.spotify-card {
+  background: var(--card-bg, #18181b);
+  color: var(--text-color, #ffffff);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px 16px;
+  max-width: 225px;
+
+  /* 1. Add smooth transition to the base element */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: auto;
+}
+
+/* 2. Lock the transform so it doesn't fight the absolute positioning */
+.spotify-card:hover {
+  transform: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 640px) {
+  .spotify-card {
+    display: none;
+  }
 }

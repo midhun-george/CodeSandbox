@@ -1,0 +1,109 @@
+<div class="speedcubing-container">
+       <div class="cube-hero-wrapper">
+    <app-rubiks-cube></app-rubiks-cube>
+    
+  </div>
+  <!-- Top Navigation Tabs -->
+  <div class="tabs-header">
+    <button
+      class="tab-btn"
+      [class.active]="activeTab() === 'timer'"
+      (click)="activeTab.set('timer')"
+    >
+      <mat-icon>timer</mat-icon>
+      <span>Timer</span>
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="activeTab() === 'algorithms'"
+      (click)="activeTab.set('algorithms')"
+    >
+      <mat-icon>menu_book</mat-icon>
+      <span>Parity Algorithms</span>
+    </button>
+  </div>
+
+  <!-- TIMER VIEW -->
+  <div class="timer-view" *ngIf="activeTab() === 'timer'">
+    <!-- Scramble Bar -->
+    <div class="scramble-box">
+      <span class="scramble-text">{{ currentScramble() }}</span>
+      <button class="btn-refresh" (click)="generateScramble()" title="New Scramble">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+
+    <!-- Main Stopwatch Display -->
+    <div
+      class="timer-display"
+      [class.holding]="timerState() === 'HOLDING'"
+      [class.ready]="timerState() === 'READY'"
+      [class.running]="timerState() === 'RUNNING'"
+    >
+      <span class="time-string">{{ formatTime(displayTime()) }}</span>
+      <span class="timer-hint" [ngSwitch]="timerState()">
+        <ng-container *ngSwitchCase="'IDLE'">Hold [Space] to start</ng-container>
+        <ng-container *ngSwitchCase="'HOLDING'">Wait for green...</ng-container>
+        <ng-container *ngSwitchCase="'READY'">Release to start!</ng-container>
+        <ng-container *ngSwitchCase="'RUNNING'">Tap [Space] to stop</ng-container>
+      </span>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">Best</span>
+        <span class="stat-value">{{ formatTime(bestTime()) }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">ao5</span>
+        <span class="stat-value">{{ formatTime(ao5()) }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">ao12</span>
+        <span class="stat-value">{{ formatTime(ao12()) }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Solves</span>
+        <span class="stat-value">{{ solves().length }}</span>
+      </div>
+    </div>
+
+    <!-- Solves History -->
+    <div class="history-card">
+      <div class="history-header">
+        <h3>Recent Solves</h3>
+        <button *ngIf="solves().length > 0" class="btn-clear" (click)="clearAllSolves()">Clear All</button>
+      </div>
+
+      <div class="solves-list" *ngIf="solves().length > 0; else emptySolves">
+        <div class="solve-item" *ngFor="let solve of solves(); let idx = index">
+          <span class="solve-index">#{{ solves().length - idx }}</span>
+          <span class="solve-time">{{ formatTime(solve.timeMs) }}</span>
+          <span class="solve-scramble" [title]="solve.scramble">{{ solve.scramble }}</span>
+          <button class="btn-delete" (click)="deleteSolve(solve.id)">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <ng-template #emptySolves>
+        <p class="empty-solves">No solves yet. Press spacebar to start timing!</p>
+      </ng-template>
+    </div>
+  </div>
+
+  <!-- ALGORITHMS VIEW -->
+  <div class="algorithms-grid" *ngIf="activeTab() === 'algorithms'">
+    <div class="algo-card" *ngFor="let algo of algorithms">
+      <div class="algo-header">
+        <span class="puzzle-badge">{{ algo.puzzle }}</span>
+        <h4>{{ algo.name }}</h4>
+      </div>
+      <div class="algo-notation">
+        <code>{{ algo.notation }}</code>
+      </div>
+      <p class="algo-desc">{{ algo.desc }}</p>
+    </div>
+  </div>
+</div>

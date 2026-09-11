@@ -8,6 +8,8 @@ import { InboxComponent } from './components/inbox/inbox.component';
 import { BlogComponent } from './components/blog/blog.component';
 import { PostDetailComponent } from './components/post-detail/post-detail.component';
 import { RoadmapComponent } from './components/roadmap/roadmap.component';
+import { SpeedcubingTimerComponent } from './components/speedcubing-timer.component/speedcubing-timer.component.component';
+import { GuestbookComponent } from './components/guestbook/guestbook.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -17,6 +19,9 @@ const routes: Routes = [
   { path: 'inbox', component: InboxComponent },
   { path: 'blog', component: BlogComponent },
   {path:'roadmap', component:RoadmapComponent},
+  {path:'cube', component:SpeedcubingTimerComponent},
+  {path:'guestbook', component:GuestbookComponent},
+  
   { path: 'blog/:id', component: PostDetailComponent },
 ];
 

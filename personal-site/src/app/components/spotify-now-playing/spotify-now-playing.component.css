@@ -1,15 +1,24 @@
 .spotify-card {
-      background: var(--card-bg, #18181b);
-    color: var(--text-color, #ffffff);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 14px 16px;
-    max-width: 225px;
-    position: absolute;
-    right: 40px;
-    top: 39.7px;
+  background: var(--card-bg, #18181b);
+  color: var(--text-color, #ffffff);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px 16px;
+  max-width: 225px;
+  position: absolute;
+  right: 10px;
+  top: 0;
 
+  /* 1. Add smooth transition to the base element */
+  /* transition: transform 0.2s ease, box-shadow 0.2s ease; */
+  pointer-events: auto;
 }
+
+/* 2. Lock the transform so it doesn't fight the absolute positioning */
+/* .spotify-card:hover {
+  transform: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+} */
 
 .card-header {
   display: flex;

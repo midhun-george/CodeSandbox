@@ -38,9 +38,9 @@ import { FixtureDialogComponent } from './components/fixture-dialog/fixture-dial
 import { RoadmapComponent } from './components/roadmap/roadmap.component';
 import { SpotifyNowPlayingComponent } from './components/spotify-now-playing/spotify-now-playing.component';
 
-
-//import { NgxThreeModule } from 'ngx-three';
 import { RubiksCubeComponent } from './components/rubiks-cube/rubiks-cube.component';
+import { SpeedcubingTimerComponent } from './components/speedcubing-timer.component/speedcubing-timer.component.component';
+import { GuestbookComponent } from './components/guestbook/guestbook.component';
 
 @NgModule({
   declarations: [
@@ -55,6 +55,8 @@ import { RubiksCubeComponent } from './components/rubiks-cube/rubiks-cube.compon
     BlogComponent,
     PostDetailComponent,
     FixtureDialogComponent,
+    GuestbookComponent,
+    
     
     
     
@@ -79,15 +81,14 @@ import { RubiksCubeComponent } from './components/rubiks-cube/rubiks-cube.compon
     MatProgressBarModule,
     MatProgressSpinnerModule,
     SpotifyNowPlayingComponent,
+    SpeedcubingTimerComponent,
 QuillModule.forRoot({
       modules: {
         toolbar: [['bold', 'italic', 'underline'], ['link', 'image']]
       }
     }),
     MarkdownModule.forRoot(),
-
-    //NgxThreeModule
-    
+    RubiksCubeComponent
   ],
   providers: [],
   bootstrap: [AppComponent]

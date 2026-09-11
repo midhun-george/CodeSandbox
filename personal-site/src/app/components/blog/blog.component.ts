@@ -111,4 +111,26 @@ async saveBlogPost() {
       this.fetchPosts();      // Refresh the list
     }
   }
+
+
+  async deletePost(postId: string | number, event: Event) {
+  event.stopPropagation(); // Prevents clicking the card/link
+
+  const confirmed = confirm('Are you sure you want to delete this post?');
+  if (!confirmed) return;
+
+  const { error } = await this.supabaseService.supabase
+    .from('posts')
+    .delete()
+    .eq('id', postId);
+
+  if (error) {
+    console.error('Error deleting post:', error);
+    alert('Failed to delete post.');
+    return;
+  }
+
+  // Remove the deleted post from the local UI array immediately
+  this.posts = this.posts.filter((p: any) => p.id !== postId);
+}
 }

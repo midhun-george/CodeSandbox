@@ -1,15 +1,13 @@
-import { Component, OnInit, Renderer2, signal, computed } from '@angular/core';
-import { SupabaseService } from '../../services/supabase.service';
-import { Router } from '@angular/router'; // 1. Import Router
-import { environment } from '../../../environments/environment';
+import { Component, OnInit, signal, computed } from '@angular/core';
+import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
-import { MatchService } from '../../services/match.service';
-
 import { MatDialog } from '@angular/material/dialog';
-import { FixtureDialogComponent } from '../fixture-dialog/fixture-dialog.component';
 import { ScrollStrategyOptions } from '@angular/cdk/overlay';
-import { SpotifyNowPlayingComponent } from '../../components/spotify-now-playing/spotify-now-playing.component';
 
+import { SupabaseService } from '../../services/supabase.service';
+import { MatchService } from '../../services/match.service';
+import { FixtureDialogComponent } from '../fixture-dialog/fixture-dialog.component';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-home',
@@ -17,16 +15,21 @@ import { SpotifyNowPlayingComponent } from '../../components/spotify-now-playing
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
+  // UI Signals
   selectedPhoto = signal<any | null>(null);
-  supportCount = signal(0);
-  recentImages: any[] = [];
+  supportCount = signal<number>(0);
+
+  // Data & State Properties
   photos: any[] = [];
-  isMatchLive = new BehaviorSubject<boolean>(false);
+  mufcMatch: any = null;
   visitorCount: number = 0;
   loading: boolean = true;
-  isLive:boolean = false;
-  apiKey = environment.scorekey;
-  // LinkedSignal: Automatically updates when supportCount changes
+  isLive: boolean = false;
+  isMatchLive = new BehaviorSubject<boolean>(false);
+
+  private apiKey = environment.scorekey;
+
+  // Computed Support Rank
   supportRank = computed(() => {
     const count = this.supportCount();
     if (count === 0) return 'Tap to Cheer!';
@@ -35,33 +38,30 @@ export class HomeComponent implements OnInit {
     return 'Legendary Support 🔴';
   });
 
-  incrementSupport() {
-    this.supportCount.update(c => c + 1);
-  }
-
-mufcMatch:any;
-  constructor(public supabaseService: SupabaseService,
-     private router:Router, private matchService:MatchService,
-     private dialog: MatDialog,
-     private sso: ScrollStrategyOptions,
-      private renderer: Renderer2) {}
+  constructor(
+    public supabaseService: SupabaseService,
+    private router: Router,
+    private matchService: MatchService,
+    private dialog: MatDialog,
+    private sso: ScrollStrategyOptions
+  ) {}
 
   async ngOnInit() {
     await this.fetchMufcScore();
     try {
-      // 1. Increment visitor count (backend logic we discussed)
+      // 1. Increment visitor count
       await this.supabaseService.incrementVisitCount();
 
-      // 2. Load the 3 most recent images for the preview section
+      // 2. Load 3 most recent photos for preview
       const images = await this.supabaseService.getImages();
       const videoExtensions = ['.mp4', '.mov', '.webm', '.avi'];
-      const photoList = images.filter(item => 
-        !videoExtensions.some(ext => item.image_url.toLowerCase().endsWith(ext))
+      const photoList = (images || []).filter(
+        (item: any) => !videoExtensions.some((ext) => item.image_url?.toLowerCase().endsWith(ext))
       );
 
       this.photos = photoList.slice(0, 3);
-      
-      // 3. If admin is logged in, fetch the total visitor stats
+
+      // 3. Admin visit count stream
       this.supabaseService.authStatus$.subscribe(async (isLoggedIn) => {
         if (isLoggedIn) {
           this.visitorCount = await this.supabaseService.getVisitCount();
@@ -74,72 +74,59 @@ mufcMatch:any;
     }
   }
 
-  // Smooth scroll for the "Learn More" button
-  scrollToAbout() {
-    this.router.navigate(['/about']);
+  incrementSupport() {
+    this.supportCount.update((c) => c + 1);
   }
 
   getGreeting(): string {
-  const hour = new Date().getHours();
-  if (hour < 12) return 'Good Morning';
-  if (hour < 18) return 'Good Afternoon';
-  return 'Good Evening';
-}
-
-
-
-async fetchMufcScore() {
-  try {
-    // 1. Remove the Heroku proxy. Point to your local /api path.
-    const targetUrl = "/api/teams/66/matches?status=FINISHED&limit=1";
-
-    const response = await fetch(targetUrl, {
-      method: 'GET',
-      headers: { 
-        'X-Auth-Token': this.apiKey,
-        // No need for 'X-Requested-With' when using Netlify proxy
-      }
-    });
-    
-    if (!response.ok) throw new Error('Network response was not ok');
-
-    const data = await response.json();
-    
-    if (data.matches && data.matches.length > 0) {
-      this.mufcMatch = data.matches[0];
-      
-      // Update Live Status for your UI
-      const liveStatuses = ['IN_PLAY', 'PAUSED', 'LIVE', 'TIMED']; 
-      this.isLive = liveStatuses.includes(this.mufcMatch.status);
-      this.isMatchLive.next(!this.isMatchLive.value);
-      this.matchService.setMatchStatus(this.isLive);
-      debugger;
-    }
-    
-  } catch (error) {
-    console.error("Fetch failed:", error);
-    // Add a fallback so the UI doesn't look broken
-    this.mufcMatch = null; 
+    const hour = new Date().getHours();
+    if (hour < 12) return 'Good Morning';
+    if (hour < 18) return 'Good Afternoon';
+    return 'Good Evening';
   }
-}
 
-openLightbox(photo: any) {
+  async fetchMufcScore() {
+    try {
+      const targetUrl = '/api/teams/66/matches?status=FINISHED&limit=1';
+      const response = await fetch(targetUrl, {
+        method: 'GET',
+        headers: {
+          'X-Auth-Token': this.apiKey
+        }
+      });
+
+      if (!response.ok) throw new Error('Network response was not ok');
+
+      const data = await response.json();
+
+      if (data.matches && data.matches.length > 0) {
+        this.mufcMatch = data.matches[0];
+        const liveStatuses = ['IN_PLAY', 'PAUSED', 'LIVE', 'TIMED'];
+        this.isLive = liveStatuses.includes(this.mufcMatch.status);
+        this.isMatchLive.next(this.isLive);
+        this.matchService.setMatchStatus(this.isLive);
+      }
+    } catch (error) {
+      console.error('Fetch MUFC score failed:', error);
+      this.mufcMatch = null;
+    }
+  }
+
+  openLightbox(photo: any) {
     this.selectedPhoto.set(photo);
   }
 
-  // 4. Add the close function for the lightbox overlay
   closeLightbox() {
     this.selectedPhoto.set(null);
   }
 
   openFixtures() {
-  this.dialog.open(FixtureDialogComponent, {
-    width: '500px',
-    panelClass: 'custom-dialog-container', // To apply our dark theme
-    data: {} ,
-    autoFocus: false, 
-    // This allows the modal to be scrollable even if the background is blocked
-    scrollStrategy: this.sso.noop()
-  });
-}
+    this.dialog.open(FixtureDialogComponent, {
+      width: '500px',
+      panelClass: 'custom-dialog-container',
+      data: {},
+      autoFocus: false,
+      scrollStrategy: this.sso.noop()
+    });
+  }
 }

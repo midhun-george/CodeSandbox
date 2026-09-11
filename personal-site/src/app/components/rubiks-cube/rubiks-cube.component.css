@@ -1,0 +1,9 @@
+.cube-hero-wrapper {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 12px auto;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
