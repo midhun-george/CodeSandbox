@@ -18,7 +18,7 @@ export class NotificationsService {
 
   async checkForUpdates() {
     await Promise.all([
-      this.checkSection('blogs', 'created_at', 'last_viewed_blog', this.hasNewBlogSubject),
+      this.checkSection('posts', 'created_at', 'last_viewed_blog', this.hasNewBlogSubject),
       // Use 'portfolio_images' matching your SupabaseService table constant
       this.checkSection('portfolio_images', 'created_at', 'last_viewed_gallery', this.hasNewGallerySubject)
     ]);

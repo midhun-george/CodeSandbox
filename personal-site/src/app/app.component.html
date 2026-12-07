@@ -62,9 +62,9 @@
   <!-- Blog with Dot -->
   <a mat-list-item routerLink="/blog" routerLinkActive="active-link" (click)="onBlogClick()">
     <mat-icon matListItemIcon>description</mat-icon>
-    <span matListItemTitle class="nav-title-with-badge" *ngIf="!isCollapsed || isMobile">
+    <span matListItemTitle class="nav-title-with-badge">
       <span>Blog</span>
-      <span class="nav-new-dot" *ngIf="notificationsService.hasNewBlog$ | async" title="New post published"></span>
+      <span class="nav-new-badge" *ngIf="notificationsService.hasNewBlog$ | async" title="New post published">NEW</span>
     </span>
   </a>
 
