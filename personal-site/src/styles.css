@@ -414,3 +414,10 @@ button.view-fixtures-btn {
   background: rgba(0, 0, 0, 0.88) !important;
   backdrop-filter: blur(8px) !important;
 }
+@media (max-width: 640px) {
+  .spotify-card-mob {
+    
+    max-width: 100% !important;
+    position:relative !important;
+  }
+}

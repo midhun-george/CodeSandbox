@@ -176,6 +176,9 @@ export class SupabaseService {
     const { error } = await this.supabase.rpc('increment_visits', { row_id: 'total_visits' });
     if (error) console.error('Error incrementing visits:', error);
   }
+  get client(): SupabaseClient {
+    return this.supabase;
+  }
 
   async getVisitCount() {
     const { data } = await this.supabase
@@ -185,4 +188,76 @@ export class SupabaseService {
       .single();
     return data ? data.count : 0;
   }
+
+
+  // --- SHIFT SCHEDULE METHODS ---
+
+async getWorkSchedules() {
+  const { data, error } = await this.supabase
+    .from('work_schedules')
+    .select('*')
+    .order('created_at', { ascending: true });
+
+  if (error) throw error;
+  return data;
 }
+
+async createWorkSchedule(schedule: {
+  user_name: string;
+  start_date: string;
+  days_on: number;
+  days_off: number;
+  shift_title: string;
+  color_code: string;
+}) {
+  const { data, error } = await this.supabase
+    .from('work_schedules')
+    .insert([schedule])
+    .select();
+
+  if (error) throw error;
+  return data;
+}
+
+async deleteWorkSchedule(id: string | number) {
+  const targetId = String(id).trim();
+
+  const { data, error } = await this.supabase
+    .from('work_schedules')
+    .delete()
+    .eq('id', targetId)
+    .select(); // Required so PostgREST returns deleted row data and verifies execution
+
+  if (error) {
+    console.error('Supabase Delete Error:', error);
+    throw error;
+  }
+
+  // If data array is empty, RLS or ID mismatch blocked the delete
+  if (!data || data.length === 0) {
+    throw new Error('No row was deleted. Check Supabase Row Level Security (RLS) policies.');
+  }
+
+  return data;
+}
+
+// --- NOTIFICATION / METADATA HELPERS ---
+
+  async getLatestCreatedAt(table: string, dateColumn: string = 'created_at'): Promise<string | null> {
+    const targetTable = table === 'gallery' ? this.TABLE_NAME : table;
+
+    const { data, error } = await this.supabase
+      .from(targetTable)
+      .select(dateColumn)
+      .order(dateColumn, { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (error || !data) return null;
+
+    // Typecast data to Record<string, any> to prevent index type errors on dynamic keys
+    return (data as Record<string, any>)[dateColumn] ?? null;
+  }
+
+}
+

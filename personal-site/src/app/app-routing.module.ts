@@ -10,6 +10,8 @@ import { PostDetailComponent } from './components/post-detail/post-detail.compon
 import { RoadmapComponent } from './components/roadmap/roadmap.component';
 import { SpeedcubingTimerComponent } from './components/speedcubing-timer.component/speedcubing-timer.component.component';
 import { GuestbookComponent } from './components/guestbook/guestbook.component';
+import { ShiftCalendarComponent } from './component/shift-calendar/shift-calendar.component';
+import { OcrExtractorComponent } from './components/ocr-extractor/ocr-extractor.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -21,8 +23,9 @@ const routes: Routes = [
   {path:'roadmap', component:RoadmapComponent},
   {path:'cube', component:SpeedcubingTimerComponent},
   {path:'guestbook', component:GuestbookComponent},
-  
+  {path:'schedule', component:ShiftCalendarComponent},
   { path: 'blog/:id', component: PostDetailComponent },
+  { path: 'ocr', component: OcrExtractorComponent },
 ];
 
 @NgModule({

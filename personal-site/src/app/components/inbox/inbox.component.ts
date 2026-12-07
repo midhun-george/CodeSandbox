@@ -1,6 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common'; // Import this
 import { SupabaseService } from '../../services/supabase.service';
+
+import { LocationService, VisitorLocation } from '../../services/location.service'; // adjust path as needed
+
 
 @Component({
   selector: 'app-inbox',
@@ -15,6 +18,11 @@ export class InboxComponent implements OnInit {
 
   constructor(private supabaseService: SupabaseService) {}
 
+  private locationService = inject(LocationService);
+
+  locationData: VisitorLocation | null = null;
+  isLoadingLocation = true;
+
   async ngOnInit() {
     const { data, error } = await this.supabaseService.supabase
       .from('contact_messages')
@@ -25,6 +33,17 @@ export class InboxComponent implements OnInit {
       this.messages = data;
     }
     this.loading = false;
+
+    this.locationService.getVisitorLocation().subscribe({
+      next: (data) => {
+        this.locationData = data;
+        this.isLoadingLocation = false;
+        console.log(this.locationData);
+      },
+      error: () => {
+        this.isLoadingLocation = false;
+      }
+    });
   }
 
   async deleteMessage(id: string) {

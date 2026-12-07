@@ -1,0 +1,51 @@
+<div class="ocr-container">
+  <!-- Upload Dropzone -->
+  <div 
+    class="ocr-dropzone" 
+    [class.disabled]="isProcessing" 
+    (click)="triggerFileInput()"
+  >
+    <div class="ocr-content">
+      <span class="ocr-icon">📷</span>
+      <div class="ocr-text">
+        <strong>{{ isProcessing ? statusMessage : 'Upload Screenshot / Image' }}</strong>
+        <small *ngIf="!isProcessing">Click to select an image for text extraction</small>
+      </div>
+    </div>
+  </div>
+
+  <input 
+    #fileInput
+    type="file" 
+    accept="image/*" 
+    (change)="handleFileUpload($event)" 
+    style="display: none;" 
+  />
+
+  <!-- Extracted Output Container -->
+  <div class="ocr-results" *ngIf="extractedResult">
+    <div class="results-header">
+      <h4>Extracted Text</h4>
+      <span class="confidence-tag" *ngIf="extractedResult.confidence">
+        Confidence: {{ extractedResult.confidence | number:'1.0-0' }}%
+      </span>
+    </div>
+
+    <!-- Raw Text Output Area -->
+    <textarea 
+      class="ocr-textbox" 
+      rows="6" 
+      readonly 
+      [value]="extractedResult.rawText"
+      placeholder="Extracted text will appear here..."
+    ></textarea>
+
+    <!-- Parsed Lines View -->
+    <div class="lines-list" *ngIf="extractedResult.lines.length > 0">
+      <h5>Detected Lines ({{ extractedResult.lines.length }})</h5>
+      <ul>
+        <li *ngFor="let line of extractedResult.lines">{{ line }}</li>
+      </ul>
+    </div>
+  </div>
+</div>

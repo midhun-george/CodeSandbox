@@ -10,7 +10,7 @@ import {ThemeService } from './services/theme.service'
 import { environment } from '../environments/environment';
 import { getMessaging, getToken } from "firebase/messaging";
 import { SpotifyNowPlayingComponent } from './components/spotify-now-playing/spotify-now-playing.component';
-
+import { NotificationsService } from './services/notifications.service';
 
 @Component({
   selector: 'app-root',
@@ -37,7 +37,8 @@ isLoginVisible = false; // Add this line
     public supabaseService: SupabaseService,
     private analytics: AnalyticsService,
     private matchService:MatchService,
-    public themeService:ThemeService
+    public themeService:ThemeService,
+    public notificationsService: NotificationsService
     
   ) {
     // Watch the screen size
@@ -46,6 +47,22 @@ isLoginVisible = false; // Add this line
     });
   }
 
+  onGalleryClick() {
+    this.notificationsService.markAsViewed('gallery');
+    this.handleMenuClick();
+  }
+
+  onBlogClick() {
+    this.notificationsService.markAsViewed('blog');
+    this.handleMenuClick();
+  }
+
+  // handleMenuClick() {
+  //   // Your existing drawer/menu closing logic
+  //   if (this.isMobile) {
+  //     // e.g., this.sidenav.close();
+  //   }
+  // }
   ngOnInit() {
     // Subscribe to the service's status
 
@@ -110,6 +127,7 @@ async requestPermission(user: any) {
     console.error('Notification permission denied or error occurred:', err);
   }
 }
+
 
 
 }

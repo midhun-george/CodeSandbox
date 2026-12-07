@@ -127,3 +127,126 @@ mat-sidenav-content {
 .sidenav mat-nav-list a.mat-mdc-list-item:hover {
   background-color: rgba(0, 0, 0, 0.04) !important;
 }
+
+/* ==========================================================================
+   Navigation Badges & Unread Indicators
+   ========================================================================== */
+
+/* 1. Text Pill Badge (e.g., "NEW" on Gallery) */
+.nav-new-badge {
+  display: inline-block;
+  background-color: #ef4444; /* Vivid Red */
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  animation: pulse-badge 2.5s infinite ease-in-out;
+}
+
+/* 2. Minimalist Notification Dot (e.g., on Blog) */
+.nav-new-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #ef4444;
+  margin-left: 6px;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+  vertical-align: middle;
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+
+/* Badge Pulse Animation */
+@keyframes pulse-badge {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Dot Pulse Animation */
+@keyframes pulse-dot {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* ==========================================================================
+   Dark Theme Integration
+   ========================================================================== */
+.dark-theme .nav-new-badge {
+  background-color: #f87171;
+  color: #121212;
+}
+
+.dark-theme .nav-new-dot {
+  background-color: #f87171;
+  box-shadow: 0 0 10px rgba(248, 113, 113, 0.9);
+}
+
+/* Ensure Material List Item titles do not clip badges on narrow mobile screens */
+mat-nav-list .mat-mdc-list-item .mdc-list-item__content {
+  overflow: visible !important;
+}
+
+mat-nav-list .mat-mdc-list-item-title {
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.nav-title-with-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: auto !important;
+  overflow: visible !important;
+}
+
+/* Badge styling with explicit display enforcement */
+.nav-new-badge {
+  display: inline-block !important;
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  font-size: 0.65rem !important;
+  font-weight: 800 !important;
+  padding: 1px 6px !important;
+  border-radius: 6px !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.04em !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+}
+
+/* Dot styling */
+.nav-new-dot {
+  display: inline-block !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background-color: #ef4444 !important;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8) !important;
+  flex-shrink: 0 !important;
+}

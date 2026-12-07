@@ -1,0 +1,283 @@
+<div class="calendar-container">
+  <!-- Top Stats Banner -->
+  <div class="stats-grid">
+    <!-- Status Today -->
+    <div class="stat-card" [class.is-on]="todayShift?.isOn || todayShift?.type === 'OT'">
+      <div class="stat-label">
+        <span class="status-dot"></span>
+        Status Today
+      </div>
+      <div class="stat-value">
+        <ng-container *ngIf="todayShift; else noShift">
+          <ng-container [ngSwitch]="todayShift.type">
+            <span *ngSwitchCase="'OT'">OVERTIME</span>
+            <span *ngSwitchCase="'LEAVE'">ON LEAVE</span>
+            <span *ngSwitchDefault>{{ todayShift.isOn ? 'ON SHIFT' : 'OFF DUTY' }}</span>
+          </ng-container>
+        </ng-container>
+        <ng-template #noShift>NO SHIFT</ng-template>
+      </div>
+    </div>
+
+    <!-- Monthly Work Days Count -->
+    <div class="stat-card">
+      <span class="stat-label">Work Days ({{ monthNames[currentDate.getMonth()] | slice:0:3 }})</span>
+      <div class="stat-value highlight">
+        {{ monthlyWorkDaysCount }} <span class="stat-unit">Days</span>
+      </div>
+    </div>
+
+    <!-- Monthly Overtime Total -->
+    <div class="stat-card">
+      <span class="stat-label">Overtime ({{ monthNames[currentDate.getMonth()] | slice:0:3 }})</span>
+      <div class="stat-value ot-value">
+        <ng-container *ngIf="monthlyOTStats.totalHours > 0; else otCountOnly">
+          {{ monthlyOTStats.totalHours }} <span class="stat-unit">Hrs</span>
+        </ng-container>
+        <ng-template #otCountOnly>
+          {{ monthlyOTStats.count }} <span class="stat-unit">{{ monthlyOTStats.count === 1 ? 'Shift' : 'Shifts' }}</span>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Monthly Leave Total -->
+    <div class="stat-card">
+      <span class="stat-label">Leave ({{ monthNames[currentDate.getMonth()] | slice:0:3 }})</span>
+      <div class="stat-value leave-value">
+        {{ monthlyLeaveCount }} <span class="stat-unit">Days</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Controls -->
+  <header class="calendar-header">
+    <div class="nav-group">
+      <h2 class="month-title">
+        {{ monthNames[currentDate.getMonth()] }} {{ currentDate.getFullYear() }}
+      </h2>
+
+      <div class="controls-wrapper">
+        <!-- User Selection Dropdown Filter -->
+        <select 
+          class="user-select-filter" 
+          [(ngModel)]="selectedUser" 
+          (change)="onUserFilterChange()"
+        >
+          <option value="ALL">All Users</option>
+          <option *ngFor="let user of availableUsers" [value]="user">{{ user }}</option>
+        </select>
+
+        <div class="btn-group">
+          <button type="button" (click)="changeMonth(-1)">&larr;</button>
+          <button type="button" (click)="goToToday()">Today</button>
+          <button type="button" (click)="changeMonth(1)">&rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="add-shift-btn" (click)="showForm = !showForm">
+      {{ showForm ? 'Close' : '+ New Entry' }}
+    </button>
+  </header>
+
+  <!-- Add Entry Form (Shift Pattern / OT / Leave) -->
+  <div class="shift-form-card" *ngIf="showForm">
+    <h3>Configure Schedule Entry</h3>
+    
+    <div class="form-grid">
+      <!-- Entry Type Selection -->
+      <label class="full-width">
+        Entry Type:
+        <select [(ngModel)]="newShift.entry_type" (change)="onEntryTypeChange()" class="type-select">
+          <option value="SHIFT">Regular Shift Pattern</option>
+          <option value="OT">Overtime (OT)</option>
+          <option value="LEAVE">Leave / Absence</option>
+        </select>
+      </label>
+
+      <!-- Preset Selector: Shown ONLY when entry_type === 'SHIFT' -->
+      <label *ngIf="newShift.entry_type === 'SHIFT'" class="full-width">
+        Rotation Preset:
+        <select [(ngModel)]="selectedPresetId" (change)="onPresetChange()" class="type-select">
+          <option *ngFor="let preset of shiftPresets" [value]="preset.id">
+            {{ preset.name }}
+          </option>
+        </select>
+      </label>
+
+      <input type="text" [(ngModel)]="newShift.user_name" placeholder="Name" />
+      <input 
+        type="text" 
+        [(ngModel)]="newShift.shift_title" 
+        [placeholder]="newShift.entry_type === 'SHIFT' ? 'Pattern Title' : 'Title / Label'" 
+      />
+      
+      <label>Date / Start Date: <input type="date" [(ngModel)]="newShift.start_date" /></label>
+      
+      <!-- Show Days On / Off for Regular Recurring Shifts -->
+      <ng-container *ngIf="newShift.entry_type === 'SHIFT'">
+        <label>Days On: <input type="number" [(ngModel)]="newShift.days_on" min="1" /></label>
+        <label>Days Off: <input type="number" [(ngModel)]="newShift.days_off" min="0" /></label>
+        <label>Theme Color: <input type="color" [(ngModel)]="newShift.color_code" /></label>
+      </ng-container>
+
+      <!-- Show Notes / Hours for OT or Leave -->
+      <label *ngIf="newShift.entry_type !== 'SHIFT'" class="full-width">
+        Notes / Hours:
+        <input 
+          type="text" 
+          [(ngModel)]="newShift.notes" 
+          placeholder="e.g. 4 Hours OT or Casual Leave" 
+        />
+      </label>
+    </div>
+
+    <button type="button" class="save-btn" (click)="saveNewShift()" [disabled]="isSaving">
+      {{ isSaving ? 'Saving...' : 'Save Entry' }}
+    </button>
+  </div>
+
+  <!-- 7-Day Grid -->
+  <div class="calendar-grid">
+    <div class="weekday" *ngFor="let day of ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']">
+      {{ day }}
+    </div>
+
+    <div 
+      class="day-card" 
+      *ngFor="let cell of calendarGrid; trackBy: trackByDate" 
+      [class.outside]="!cell.isCurrentMonth"
+      [class.is-today]="cell.isToday"
+      [class.work-day-col]="hasOnShift(cell)"
+      [class.off-day-col]="hasOffShift(cell)"
+      (click)="onDateCellClick(cell)"
+      title="Click to add Leave or OT"
+    >
+      <div class="card-header">
+        <span class="date-num">{{ cell.date.getDate() }}</span>
+        <span class="today-tag" *ngIf="cell.isToday">Today</span>
+      </div>
+
+      <div class="shifts-wrapper">
+        <div 
+          *ngFor="let shift of cell.shifts; trackBy: trackByShiftId" 
+          class="shift-badge"
+          [class.on-shift]="shift.type === 'SHIFT' && shift.isOn"
+          [class.off-shift]="shift.type === 'SHIFT' && !shift.isOn"
+          [class.ot-badge]="shift.type === 'OT'"
+          [class.leave-badge]="shift.type === 'LEAVE'"
+          [style.--accent-color]="shift.color"
+          (click)="$event.stopPropagation()"
+        >
+          <span class="indicator-dot"></span>
+          <span class="shift-text">
+            <span 
+              *ngIf="selectedUser === 'ALL'" 
+              class="user-tag" 
+              [title]="shift.name"
+            >
+              <span class="user-full-name">{{ shift.name }}: </span>
+              <span class="user-initial">{{ shift.name.charAt(0)?.toUpperCase() }}</span>
+            </span>
+
+            <ng-container [ngSwitch]="shift.type">
+              <span *ngSwitchCase="'OT'">⚡ OT {{ shift.notes ? '(' + shift.notes + ')' : '' }}</span>
+              <span *ngSwitchCase="'LEAVE'">🌴 Off {{ shift.notes ? '(' + shift.notes + ')' : '' }}</span>
+              <span *ngSwitchDefault>{{ shift.isOn ? 'Work' : 'Off' }}</span>
+            </ng-container>
+          </span>
+
+          <!-- Delete button shown ONLY for OT and Leave entries -->
+          <button 
+            *ngIf="shift.type === 'OT' || shift.type === 'LEAVE'" 
+            type="button"
+            class="delete-badge-btn"
+            (click)="deleteEntry(shift, $event)"
+            title="Delete Entry"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     Quick Entry Modal (Triggered by clicking on any date cell)
+     ========================================================================== -->
+<div class="quick-modal-backdrop" *ngIf="showQuickModal" (click)="closeQuickModal()">
+  <div class="quick-modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h4>Add Entry for {{ quickEntry.date | date:'EEE, MMM d, y' }}</h4>
+      <button type="button" class="modal-close-btn" (click)="closeQuickModal()">&times;</button>
+    </div>
+
+    <div class="quick-type-tabs">
+      <button 
+        type="button" 
+        [class.active]="quickEntry.type === 'OT'" 
+        (click)="quickEntry.type = 'OT'"
+      >
+        ⚡ Overtime (OT)
+      </button>
+      <button 
+        type="button" 
+        [class.active]="quickEntry.type === 'LEAVE'" 
+        (click)="quickEntry.type = 'LEAVE'"
+      >
+        🌴 Leave / Absence
+      </button>
+    </div>
+
+    <div class="quick-form-body">
+      <label>
+        User:
+        <select [(ngModel)]="quickEntry.user_name" class="modal-input">
+          <option *ngFor="let user of availableUsers" [value]="user">{{ user }}</option>
+        </select>
+      </label>
+
+      <!-- Start Date -->
+      <label>
+        {{ quickEntry.type === 'LEAVE' ? 'From Date:' : 'Date:' }}
+        <input 
+          type="date" 
+          [(ngModel)]="quickEntry.date" 
+          class="modal-input" 
+        />
+      </label>
+
+      <!-- Optional End Date: Displayed ONLY for multi-day Leave spans -->
+      <label *ngIf="quickEntry.type === 'LEAVE'">
+        To Date (Optional Range):
+        <input 
+          type="date" 
+          [(ngModel)]="quickEntry.end_date" 
+          [min]="quickEntry.date"
+          class="modal-input" 
+        />
+        <small class="hint-text" *ngIf="quickEntry.end_date">
+          Will book {{ calculateLeaveSpanDays() }} days of leave
+        </small>
+      </label>
+
+      <label>
+        {{ quickEntry.type === 'OT' ? 'OT Hours / Description:' : 'Reason / Note:' }}
+        <input 
+          type="text" 
+          [(ngModel)]="quickEntry.notes" 
+          class="modal-input"
+          [placeholder]="quickEntry.type === 'OT' ? 'e.g., 4 Hours OT' : 'e.g., Annual Leave / Holiday'" 
+        />
+      </label>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" (click)="closeQuickModal()">Cancel</button>
+      <button type="button" class="btn-submit" (click)="saveQuickEntry()" [disabled]="isSaving">
+        {{ isSaving ? 'Saving...' : 'Save ' + (quickEntry.type === 'OT' ? 'OT' : 'Leave') }}
+      </button>
+    </div>
+  </div>
+</div>

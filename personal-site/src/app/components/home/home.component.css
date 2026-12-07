@@ -512,7 +512,9 @@
   height: 16px;
   color: #2563eb;
 }
-
+mob_spotify-inner{
+  display: none;
+}
 
 .spotify-card {
   background: var(--card-bg, #18181b);
@@ -520,7 +522,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   padding: 14px 16px;
-  max-width: 225px;
+  /* max-width: 225px; */
 
   /* 1. Add smooth transition to the base element */
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -535,6 +537,9 @@
 
 @media (max-width: 640px) {
   .spotify-card {
-    display: none;
+    
+    max-width: 100% !important;
+    position:relative !important;
   }
+  
 }

@@ -4,8 +4,9 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   padding: 14px 16px;
-  max-width: 225px;
-  position: absolute;
+  /* max-width: 225px; */
+  width: calc(100% - 32px) !important;
+  /* position: absolute; */
   right: 10px;
   top: 0;
 
@@ -100,4 +101,13 @@
 @keyframes bounce {
   0%, 100% { transform: scaleY(0.4); }
   50% { transform: scaleY(1); }
+}
+
+@media (max-width: 640px) {
+  .spotify-card {
+    
+    max-width: 100% !important;
+    position:relative !important;
+  }
+  
 }

@@ -23,50 +23,67 @@
       
 
 
-      <mat-nav-list>
-        <a mat-list-item routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" (click)="handleMenuClick()">
-          <mat-icon matListItemIcon>home</mat-icon>
-          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Home</span>
-        </a>
+     <mat-nav-list>
+  <a mat-list-item routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" (click)="handleMenuClick()">
+    <mat-icon matListItemIcon>home</mat-icon>
+    <span matListItemTitle *ngIf="!isCollapsed || isMobile">Home</span>
+  </a>
 
-        <a mat-list-item routerLink="/gallery" routerLinkActive="active-link" (click)="handleMenuClick()">
-          <mat-icon matListItemIcon>photo_library</mat-icon>
-          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Gallery</span>
-        </a>
+  <!-- Gallery with Badge -->
+  <a mat-list-item routerLink="/gallery" routerLinkActive="active-link" (click)="onGalleryClick()">
+    <mat-icon matListItemIcon>photo_library</mat-icon>
+    <span matListItemTitle class="nav-title-with-badge" >
+      <span>Gallery</span>
+      <span class="nav-new-badge" *ngIf="notificationsService.hasNewGallery$ | async">NEW</span>
+    </span>
+  </a>
 
-        <a mat-list-item routerLink="/about" routerLinkActive="active-link" (click)="handleMenuClick()">
-          <mat-icon matListItemIcon>person</mat-icon>
-          <span matListItemTitle *ngIf="!isCollapsed || isMobile">About</span>
-        </a>
+  <a mat-list-item routerLink="/about" routerLinkActive="active-link" (click)="handleMenuClick()">
+    <mat-icon matListItemIcon>person</mat-icon>
+    <span matListItemTitle *ngIf="!isCollapsed || isMobile">About</span>
+  </a>
 
-        <a mat-list-item routerLink="/roadmap" routerLinkActive="active-link" (click)="handleMenuClick()">
-          <mat-icon matListItemIcon>person</mat-icon>
-          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Roadmap</span>
-        </a>
+  <!-- Shift Calendar Route Link -->
+  <a mat-list-item routerLink="/shifts" routerLinkActive="active-link" (click)="handleMenuClick()">
+    <mat-icon matListItemIcon>calendar_month</mat-icon>
+    <span matListItemTitle *ngIf="!isCollapsed || isMobile">Shift Calendar</span>
+  </a>
 
-        <a mat-list-item routerLink="/contact" routerLinkActive="active-link" (click)="handleMenuClick()">
-          <mat-icon matListItemIcon>mail</mat-icon>
-          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Contact</span>
-        </a>
+  <a mat-list-item routerLink="/roadmap" routerLinkActive="active-link" (click)="handleMenuClick()">
+    <mat-icon matListItemIcon>timeline</mat-icon>
+    <span matListItemTitle *ngIf="!isCollapsed || isMobile">Roadmap</span>
+  </a>
 
-        <a mat-list-item routerLink="/blog" routerLinkActive="active-link" (click)="handleMenuClick()">
-          <mat-icon matListItemIcon>description</mat-icon>
-          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Blog</span>
-        </a>
-<a mat-list-item routerLink="/guestbook" routerLinkActive="active-link" (click)="handleMenuClick()">
+  <a mat-list-item routerLink="/contact" routerLinkActive="active-link" (click)="handleMenuClick()">
+    <mat-icon matListItemIcon>mail</mat-icon>
+    <span matListItemTitle *ngIf="!isCollapsed || isMobile">Contact</span>
+  </a>
+
+  <!-- Blog with Dot -->
+  <a mat-list-item routerLink="/blog" routerLinkActive="active-link" (click)="onBlogClick()">
+    <mat-icon matListItemIcon>description</mat-icon>
+    <span matListItemTitle class="nav-title-with-badge" *ngIf="!isCollapsed || isMobile">
+      <span>Blog</span>
+      <span class="nav-new-dot" *ngIf="notificationsService.hasNewBlog$ | async" title="New post published"></span>
+    </span>
+  </a>
+
+  <a mat-list-item routerLink="/guestbook" routerLinkActive="active-link" (click)="handleMenuClick()">
     <mat-icon matListItemIcon>rate_review</mat-icon>
     <span matListItemTitle *ngIf="!isCollapsed || isMobile">Guestbook</span>
   </a>
-        <a mat-list-item routerLink="/cube" routerLinkActive="active-link" (click)="handleMenuClick()">
-          <mat-icon matListItemIcon>view_in_ar</mat-icon>
-          <span matListItemTitle *ngIf="!isCollapsed || isMobile">Cube Lab</span>
-        </a>
-        <div [class.match-live-mode]="isMatchLive$ | async">
-          <a routerLink="/inbox" *ngIf="isAdmin" class="nav-item">
-            <i class="fas fa-inbox"></i> Inbox
-          </a>
-        </div>
-      </mat-nav-list>
+
+  <a mat-list-item routerLink="/cube" routerLinkActive="active-link" (click)="handleMenuClick()">
+    <mat-icon matListItemIcon>view_in_ar</mat-icon>
+    <span matListItemTitle *ngIf="!isCollapsed || isMobile">Cube Lab</span>
+  </a>
+
+  <div [class.match-live-mode]="isMatchLive$ | async">
+    <a routerLink="/inbox" *ngIf="isAdmin" class="nav-item">
+      <i class="fas fa-inbox"></i> Inbox
+    </a>
+  </div>
+</mat-nav-list>
     </mat-sidenav>
 
     <mat-sidenav-content>

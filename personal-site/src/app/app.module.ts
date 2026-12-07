@@ -41,6 +41,8 @@ import { SpotifyNowPlayingComponent } from './components/spotify-now-playing/spo
 import { RubiksCubeComponent } from './components/rubiks-cube/rubiks-cube.component';
 import { SpeedcubingTimerComponent } from './components/speedcubing-timer.component/speedcubing-timer.component.component';
 import { GuestbookComponent } from './components/guestbook/guestbook.component';
+import { ShiftCalendarComponent } from './component/shift-calendar/shift-calendar.component';
+import { OcrExtractorComponent } from './components/ocr-extractor/ocr-extractor.component';
 
 @NgModule({
   declarations: [
@@ -56,6 +58,8 @@ import { GuestbookComponent } from './components/guestbook/guestbook.component';
     PostDetailComponent,
     FixtureDialogComponent,
     GuestbookComponent,
+    
+    
     
     
     
@@ -88,7 +92,8 @@ QuillModule.forRoot({
       }
     }),
     MarkdownModule.forRoot(),
-    RubiksCubeComponent
+    RubiksCubeComponent,
+    ShiftCalendarComponent,
   ],
   providers: [],
   bootstrap: [AppComponent]
