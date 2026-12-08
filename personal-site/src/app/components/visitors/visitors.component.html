@@ -1,0 +1,143 @@
+<p>visitors works!</p>
+<div class="inbox-wrapper">
+  <!-- Top Bar -->
+  <header class="inbox-topbar">
+    <div class="header-title">
+      <mat-icon color="primary">public</mat-icon>
+      <div>
+        <h2>Visitor Intelligence</h2>
+        <span class="subtitle">Real-time silent geolocation and route logs</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button mat-stroked-button (click)="exportToCSV()" [disabled]="isLoading || !dataSource.data.length">
+        <mat-icon>download</mat-icon> Export CSV
+      </button>
+      <button mat-flat-button color="primary" (click)="fetchVisitorLogs()" [disabled]="isLoading">
+        <mat-icon>refresh</mat-icon> Refresh
+      </button>
+    </div>
+  </header>
+
+  <!-- Filter Input -->
+  <div class="filter-bar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Filter by place, city, country, or route</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="e.g. London, /blog" #input>
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+    <span class="total-counter">
+      Showing <strong>{{ dataSource.filteredData.length }}</strong> of <strong>{{ dataSource.data.length }}</strong> logged visits
+    </span>
+  </div>
+
+  <!-- Loading Bar -->
+  <mat-progress-bar *ngIf="isLoading" mode="indeterminate"></mat-progress-bar>
+
+  <!-- Split View Container -->
+  <div class="table-container" [class.has-selection]="selectedLog !== null">
+    <div class="table-scroll-wrap">
+      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z1 visitor-table">
+
+        <!-- Time Column -->
+        <ng-container matColumnDef="created_at">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Time </th>
+          <td mat-cell *matCellDef="let row" class="time-cell">
+            <span class="time-main">{{ row.created_at | date:'shortTime' }}</span>
+            <span class="date-sub">{{ row.created_at | date:'dd MMM yyyy' }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Place Column -->
+        <ng-container matColumnDef="place">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Place / Town </th>
+          <td mat-cell *matCellDef="let row" class="place-cell">
+            <strong>{{ row.place || 'Unknown' }}</strong>
+          </td>
+        </ng-container>
+
+        <!-- City Column -->
+        <ng-container matColumnDef="city">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> City </th>
+          <td mat-cell *matCellDef="let row"> {{ row.city || '—' }} </td>
+        </ng-container>
+
+        <!-- Country Column -->
+        <ng-container matColumnDef="country">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Country </th>
+          <td mat-cell *matCellDef="let row">
+            <span class="country-tag">{{ row.country || 'Unknown' }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Path Column -->
+        <ng-container matColumnDef="path">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Page </th>
+          <td mat-cell *matCellDef="let row">
+            <code>{{ row.path || '/' }}</code>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef> Action </th>
+          <td mat-cell *matCellDef="let row">
+            <button mat-icon-button (click)="$event.stopPropagation(); selectRow(row)" title="View Details">
+              <mat-icon>chevron_right</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+            (click)="selectRow(row)"
+            [class.selected-row]="selectedLog?.id === row.id"
+            class="clickable-row">
+        </tr>
+
+        <!-- No Data Row -->
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell empty-table" [attr.colspan]="displayedColumns.length">
+            No matching visitor records found for "{{ input.value }}".
+          </td>
+        </tr>
+      </table>
+
+      <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons></mat-paginator>
+    </div>
+
+    <!-- Right-Hand Detail Sidebar -->
+    <aside class="detail-sidebar" *ngIf="selectedLog">
+      <div class="sidebar-header">
+        <h3>Visit Details</h3>
+        <button mat-icon-button (click)="closeDetail()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="sidebar-content">
+        <div class="stat-card hero">
+          <span class="label">Identified Place</span>
+          <h4>{{ selectedLog.place }}</h4>
+          <p>{{ selectedLog.city }}, {{ selectedLog.country }}</p>
+        </div>
+
+        <div class="stat-card">
+          <span class="label">Logged At</span>
+          <p>{{ selectedLog.created_at | date:'full' }}</p>
+        </div>
+
+        <div class="stat-card">
+          <span class="label">Entry Route</span>
+          <p><code>{{ selectedLog.path || '/' }}</code></p>
+        </div>
+
+        <div class="stat-card">
+          <span class="label">User Agent String</span>
+          <p class="ua-box">{{ selectedLog.user_agent || 'Unknown client' }}</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

@@ -12,6 +12,7 @@ import { SpeedcubingTimerComponent } from './components/speedcubing-timer.compon
 import { GuestbookComponent } from './components/guestbook/guestbook.component';
 import { ShiftCalendarComponent } from './component/shift-calendar/shift-calendar.component';
 import { OcrExtractorComponent } from './components/ocr-extractor/ocr-extractor.component';
+import { VisitorsComponent } from './components/visitors/visitors.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -25,6 +26,7 @@ const routes: Routes = [
   {path:'guestbook', component:GuestbookComponent},
   {path:'schedule', component:ShiftCalendarComponent},
   { path: 'blog/:id', component: PostDetailComponent },
+  { path: 'visitor', component: VisitorsComponent },
   { path: 'ocr', component: OcrExtractorComponent },
 ];
 

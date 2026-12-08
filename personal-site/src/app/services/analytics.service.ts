@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -28,5 +29,24 @@ export class AnalyticsService {
         return of(0);
       })
     );
+  }
+
+  async getVisitorPlace(): Promise<{ place: string; city: string; country: string }> {
+    try {
+      const url = 'https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en';
+      const data: any = await firstValueFrom(this.http.get(url));
+
+      return {
+        place: data.locality || data.city || data.principalSubdivision || 'Unknown',
+        city: data.city || data.principalSubdivision || 'Unknown',
+        country: data.countryName || 'Unknown'
+      };
+    } catch {
+      return {
+        place: 'Unknown',
+        city: 'Unknown',
+        country: 'Unknown'
+      };
+    }
   }
 }

@@ -43,6 +43,10 @@ import { SpeedcubingTimerComponent } from './components/speedcubing-timer.compon
 import { GuestbookComponent } from './components/guestbook/guestbook.component';
 import { ShiftCalendarComponent } from './component/shift-calendar/shift-calendar.component';
 import { OcrExtractorComponent } from './components/ocr-extractor/ocr-extractor.component';
+import { VisitorsComponent } from './components/visitors/visitors.component';
+import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
 
 @NgModule({
   declarations: [
@@ -58,6 +62,7 @@ import { OcrExtractorComponent } from './components/ocr-extractor/ocr-extractor.
     PostDetailComponent,
     FixtureDialogComponent,
     GuestbookComponent,
+    VisitorsComponent,
     
     
     
@@ -86,6 +91,14 @@ import { OcrExtractorComponent } from './components/ocr-extractor/ocr-extractor.
     MatProgressSpinnerModule,
     SpotifyNowPlayingComponent,
     SpeedcubingTimerComponent,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatProgressBarModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
 QuillModule.forRoot({
       modules: {
         toolbar: [['bold', 'italic', 'underline'], ['link', 'image']]
