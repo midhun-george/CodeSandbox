@@ -42,11 +42,11 @@ fetchNowPlaying() {
   });
 
   this.http.get<SpotifyTrack>(this.functionUrl, { headers }).subscribe({
-    next: (data) => {
+    next: (data:any) => {
       this.track.set(data);
       this.isLoading.set(false);
     },
-    error: (err) => {
+    error: (err:any) => {
       console.error('Error fetching Spotify data:', err);
       this.track.set({ isPlaying: false });
       this.isLoading.set(false);

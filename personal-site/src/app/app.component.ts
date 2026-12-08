@@ -8,7 +8,7 @@ import { MatchService } from './services/match.service';
 import {ThemeService } from './services/theme.service'
 
 import { environment } from '../environments/environment';
-import { getMessaging, getToken } from "firebase/messaging";
+import { getMessaging, getToken } from "@firebase/messaging";
 import { SpotifyNowPlayingComponent } from './components/spotify-now-playing/spotify-now-playing.component';
 import { NotificationsService } from './services/notifications.service';
 

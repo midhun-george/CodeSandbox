@@ -112,7 +112,7 @@ export class GalleryComponent implements OnInit, OnDestroy {
       width: '400px'
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result:any) => {
       if (result) {
         this.loadImages();
       }
@@ -125,7 +125,7 @@ export class GalleryComponent implements OnInit, OnDestroy {
       data: { ...image }
     });
 
-    dialogRef.afterClosed().subscribe(updatedData => {
+    dialogRef.afterClosed().subscribe((updatedData:any) => {
       if (updatedData) {
         this.saveUpdate(updatedData);
       }

@@ -35,7 +35,7 @@ export class InboxComponent implements OnInit {
     this.loading = false;
 
     this.locationService.getVisitorLocation().subscribe({
-      next: (data) => {
+      next: (data:any) => {
         this.locationData = data;
         this.isLoadingLocation = false;
         console.log(this.locationData);
