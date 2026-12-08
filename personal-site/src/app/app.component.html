@@ -83,6 +83,11 @@
       <i class="fas fa-inbox"></i> Inbox
     </a>
   </div>
+  <div [class.match-live-mode]="isMatchLive$ | async">
+    <a routerLink="/visits" *ngIf="isAdmin" class="nav-item">
+      <i class="fas fa-inbox"></i> Visits
+    </a>
+  </div>
 </mat-nav-list>
     </mat-sidenav>
 

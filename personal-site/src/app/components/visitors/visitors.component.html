@@ -1,4 +1,3 @@
-<p>visitors works!</p>
 <div class="inbox-wrapper">
   <!-- Top Bar -->
   <header class="inbox-topbar">
@@ -11,6 +10,9 @@
     </div>
 
     <div class="header-actions">
+        <button mat-stroked-button color="warn" (click)="clearAllLogs()" [disabled]="isLoading || !dataSource.data.length">
+    <mat-icon>delete_sweep</mat-icon> Clear All
+  </button>
       <button mat-stroked-button (click)="exportToCSV()" [disabled]="isLoading || !dataSource.data.length">
         <mat-icon>download</mat-icon> Export CSV
       </button>
@@ -86,6 +88,9 @@
             <button mat-icon-button (click)="$event.stopPropagation(); selectRow(row)" title="View Details">
               <mat-icon>chevron_right</mat-icon>
             </button>
+            <button mat-icon-button color="warn" (click)="$event.stopPropagation(); deleteLog(row.id)" title="Delete Entry">
+      <mat-icon>delete_outline</mat-icon>
+    </button>
           </td>
         </ng-container>
 

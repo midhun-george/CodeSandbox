@@ -26,7 +26,7 @@ const routes: Routes = [
   {path:'guestbook', component:GuestbookComponent},
   {path:'schedule', component:ShiftCalendarComponent},
   { path: 'blog/:id', component: PostDetailComponent },
-  { path: 'visitor', component: VisitorsComponent },
+  { path: 'visits', component: VisitorsComponent },
   { path: 'ocr', component: OcrExtractorComponent },
 ];
 

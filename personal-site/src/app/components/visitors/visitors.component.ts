@@ -98,4 +98,55 @@ export class VisitorsComponent implements OnInit {
     link.click();
     document.body.removeChild(link);
   }
+
+  // Add these methods inside VisitorInboxComponent:
+
+async deleteLog(id: number): Promise<void> {
+  const confirmed = confirm('Are you sure you want to delete this log entry?');
+  if (!confirmed) return;
+
+  try {
+    const { error } = await this.supabaseService.supabase
+      .from('visitor_logs')
+      .delete()
+      .eq('id', id);
+
+    if (!error) {
+      // Remove locally from table data
+      this.dataSource.data = this.dataSource.data.filter(item => item.id !== id);
+      if (this.selectedLog?.id === id) {
+        this.selectedLog = null;
+      }
+    } else {
+      console.error('Failed to delete log:', error.message);
+    }
+  } catch (err) {
+    console.error('Delete operation error:', err);
+  }
+}
+
+async clearAllLogs(): Promise<void> {
+  const confirmed = confirm('Are you sure you want to CLEAR ALL visitor logs? This cannot be undone.');
+  if (!confirmed) return;
+
+  this.isLoading = true;
+  try {
+    // Delete all records with an id > 0
+    const { error } = await this.supabaseService.supabase
+      .from('visitor_logs')
+      .delete()
+      .neq('id', 0);
+
+    if (!error) {
+      this.dataSource.data = [];
+      this.selectedLog = null;
+    } else {
+      console.error('Failed to clear logs:', error.message);
+    }
+  } catch (err) {
+    console.error('Clear all error:', err);
+  } finally {
+    this.isLoading = false;
+  }
+}
 }
