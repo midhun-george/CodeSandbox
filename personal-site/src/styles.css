@@ -3,7 +3,6 @@
 @import "../node_modules/quill/dist/quill.snow.css";
 @import "../node_modules/quill/dist/quill.bubble.css";
 
-
 /* --- Global Theme Variables --- */
 :root {
   --bg-color: #ffffff;
@@ -47,20 +46,21 @@ mat-toolbar.main-toolbar {
 mat-sidenav-content {
   background-color: var(--bg-color) !important;
 }
+
 /* Force a height so it doesn't stay flat */
 .ql-container {
   min-height: 250px;
   background-color: white;
 }
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-/* src/styles.css */
+
 html, body {
   height: 100%;
   margin: 0;
   padding: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
   overflow: hidden; /* This kills the outer scrollbar */
 }
+
 .home-container, .gallery-container {
   min-height: 100%; /* Grow as needed, but don't force a giant height */
   padding: 20px;
@@ -103,6 +103,7 @@ html, body {
   background: #3f51b5;
   color: white;
 }
+
 /* gallery.component.css */
 .toggle-container {
   background: rgba(255, 255, 255, 0.05); /* Subtle dark grey background */
@@ -116,23 +117,29 @@ html, body {
   box-shadow: 0 0 15px rgba(63, 81, 181, 0.5);
 }
 
-
 /* The Match Day Glow */
 .match-live-mode {
   --accent-pink: #ff4081;
   --glow-color: rgba(255, 64, 129, 0.6);
+  box-shadow: inset 0 0 50px rgba(255, 64, 129, 0.3);
+  min-height: 100vh;
+  display: block;
+  transition: all 0.5s ease-in-out;
 
   /* Make the header glow */
-  mat-toolbar {
+  & mat-toolbar {
     box-shadow: 0 0 15px var(--glow-color);
     border-bottom: 2px solid var(--accent-pink);
     transition: all 0.5s ease;
+    background-color: #ff4081 !important; /* Switch Indigo to Pink */
+    color: white !important;
   }
 
   /* Make the MG Favicon/Logo pulse */
   .navbar-logo {
-    filter: drop-shadow(0 0 8px var(--accent-pink));
+    filter: brightness(0) invert(1) drop-shadow(0 0 8px var(--accent-pink));
     animation: pulse-pink 2s infinite;
+    transform: scale(1.1);
   }
 }
 
@@ -140,28 +147,6 @@ html, body {
   0% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.05); opacity: 0.8; }
   100% { transform: scale(1); opacity: 1; }
-}
-
-/* Ensure this is in the GLOBAL styles.css */
-.match-live-mode {
-  /* This creates the "Outer Glow" on the whole screen */
-  box-shadow: inset 0 0 50px rgba(255, 64, 129, 0.3);
-  min-height: 100vh;
-  display: block;
-  transition: all 0.5s ease-in-out;
-}
-
-/* Target the Toolbar specifically when Match Mode is on */
-.match-live-mode mat-toolbar {
-  background-color: #ff4081 !important; /* Switch Indigo to Pink */
-  color: white !important;
-  box-shadow: 0 0 20px rgba(255, 64, 129, 0.8) !important;
-}
-
-/* Target your "MG" logo/favicon in the navbar */
-.match-live-mode .navbar-logo {
-  filter: brightness(0) invert(1); /* Makes the logo white for contrast */
-  transform: scale(1.1);
 }
 
 /* Force the Quill Snow Theme colors and icons to appear */
@@ -184,8 +169,6 @@ html, body {
     background-color: #fff;
     font-family: 'Inter', sans-serif;
 }
-
-
 
 /* 1. Force the Material state layers to disappear for all items */
 mat-nav-list .mat-mdc-list-item {
@@ -212,11 +195,9 @@ mat-nav-list .mat-mdc-list-item {
     color: #3f51b5 !important;
 }
 
-
 button.view-fixtures-btn {
     color: #000 !important;
 }
-
 
 .dark-theme .ql-container {
   background-color: #2d2d2d !important;
@@ -251,33 +232,12 @@ button.view-fixtures-btn {
 /* Target the Hero Section and Now Card specifically */
 .dark-theme .hero-section,
 .dark-theme .now-card,
-.dark-theme .feature-card {
-  background: var(--surface-color) !important;
-  border: 1px solid #333 !important;
-  color: var(--text-primary) !important;
-}
-
-/* Fix for the light text on dark background */
-.dark-theme h1, 
-.dark-theme h2, 
-.dark-theme p,
-.dark-theme .now-list li {
-  color: var(--text-primary) !important;
-}
-
-.dark-theme .now-footer {
-  color: var(--text-secondary) !important;
-}
-
-/* Update cards and sections for Dark Mode */
-.dark-theme .hero-section,
-.dark-theme .now-card,
 .dark-theme .feature-card,
 .dark-theme .interest-card,
 .dark-theme .activity-card {
-  background: #1e1e1e !important; /* Dark surface color */
+  background: var(--surface-color) !important;
   border: 1px solid #333 !important;
-  color: #ffffff !important;
+  color: var(--text-primary) !important;
 }
 
 /* Fix text contrast in Dark Mode */
@@ -290,9 +250,8 @@ button.view-fixtures-btn {
 }
 
 .dark-theme .now-footer {
-  color: #888 !important;
+  color: var(--text-secondary) !important;
 }
-
 
 /* Side Menu Dark Mode Overrides */
 .dark-theme mat-sidenav {
@@ -316,16 +275,21 @@ button.view-fixtures-btn {
 .dark-theme .active-link mat-icon {
   color: #3f51b5 !important;
 }
-.dark-theme .mdc-list-item__content, .dark-theme .mat-mdc-list-item-title{
-  color:#FFF !important;
+
+.dark-theme .mdc-list-item__content, 
+.dark-theme .mat-mdc-list-item-title {
+  color: #FFF !important;
 }
 
-.dark-theme .info-section, .dark-theme .contact-card, .dark-theme .post-card {
-  background: #1e1e1e !important; /* Dark surface color */
+.dark-theme .info-section, 
+.dark-theme .contact-card, 
+.dark-theme .post-card {
+  background: #1e1e1e !important;
   border: 1px solid #333 !important;
   color: #f0f0f0 !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
 }
+
 .dark-theme .contact-container, 
 .dark-theme .get-in-touch-card {
   background: #1e1e1e !important;
@@ -344,13 +308,6 @@ button.view-fixtures-btn {
   border: 1px solid #444 !important;
 }
 
-.dark-theme .custom-dialog-container .mat-mdc-dialog-container .mdc-dialog__surface {
-  background: rgba(30, 30, 30, 0.95) !important;
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(218, 41, 28, 0.3);
-  color: white;
-}
-/* Target the dialog container specifically for dark mode */
 .dark-theme .custom-dialog-container .mat-mdc-dialog-container .mdc-dialog__surface {
   background: rgba(30, 30, 30, 0.95) !important;
   backdrop-filter: blur(15px);
@@ -377,9 +334,10 @@ button.view-fixtures-btn {
 .info-col { flex: 1; padding-left: 15px; }
 .teams { font-weight: 600; font-size: 1rem; }
 .meta { font-size: 0.75rem; color: #aaa; }
+
 /* This targets the overlay container where Dialogs live */
 .dark-theme .mat-mdc-dialog-container .mdc-dialog__surface {
-  background-color: #1a1a1a !important; /* Matches your sidenav */
+  background-color: #1a1a1a !important;
   color: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px !important;
@@ -399,10 +357,10 @@ button.view-fixtures-btn {
   color: #888 !important;
 }
 
-.dark-theme .time-col, .dark-theme .mdc-button__label {
+.dark-theme .time-col, 
+.dark-theme .mdc-button__label {
   color: #ffffff !important;
 }
-
 
 /* Force CDK Overlay container to sit above App Header & Sidebar */
 .cdk-overlay-container {
@@ -414,10 +372,10 @@ button.view-fixtures-btn {
   background: rgba(0, 0, 0, 0.88) !important;
   backdrop-filter: blur(8px) !important;
 }
+
 @media (max-width: 640px) {
   .spotify-card-mob {
-    
     max-width: 100% !important;
-    position:relative !important;
+    position: relative !important;
   }
 }

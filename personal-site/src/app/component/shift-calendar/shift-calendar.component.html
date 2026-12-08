@@ -177,7 +177,7 @@
               [title]="shift.name"
             >
               <span class="user-full-name">{{ shift.name }}: </span>
-              <span class="user-initial">{{ shift.name.charAt(0)?.toUpperCase() }}</span>
+              <span class="user-initial">{{ shift.name.charAt(0).toUpperCase() }}</span>
             </span>
 
             <ng-container [ngSwitch]="shift.type">
